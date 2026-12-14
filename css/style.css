@@ -83,7 +83,7 @@ code, pre { font-family: var(--mono); font-size: 14px; }
 }
 .nav .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; flex: none; }
-.brand img { width: 34px; height: 34px; }
+.brand img { width: auto; height: 42px; }
 .brand span { font: 600 19px/1 var(--head); letter-spacing: .02em; }
 .brand span b { color: var(--acc); font-weight: 600; }
 .nav-links { display: flex; gap: 22px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
@@ -91,7 +91,7 @@ code, pre { font-family: var(--mono); font-size: 14px; }
 .nav-links a { flex: none; color: var(--mute); text-decoration: none; font-size: 15px; white-space: nowrap; padding: 8px 0; }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--ink); }
 @media (max-width: 640px) {
-  .brand span { display: none; }
+  .brand img { height: 28px; }
   .nav-links { gap: 16px; }
 }
 
@@ -116,14 +116,14 @@ code, pre { font-family: var(--mono); font-size: 14px; }
   aspect-ratio: 1;
   display: grid; place-items: center;
   border-radius: 28px;
-  background: radial-gradient(circle at 50% 40%, #23242b, #15161a 70%);
+  background: radial-gradient(circle at 50% 40%, #0d0d0f, #000 70%);
   border: 1px solid var(--line);
   box-shadow: 0 40px 80px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.04);
 }
-.logo-slot img { width: 72%; height: auto; }
+.logo-slot img { width: 78%; height: auto; }
 @media (max-width: 860px) {
   .hero .wrap { grid-template-columns: 1fr; min-height: 0; }
-  .logo-slot { width: 132px; border-radius: 22px; order: -1; justify-self: start; }
+  .logo-slot { width: 150px; border-radius: 22px; order: -1; justify-self: start; }
 }
 
 /* ---------- carousel ---------- */

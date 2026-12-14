@@ -17,7 +17,9 @@ The showcase website for paranoia audio's open-source audio hardware. It's a pla
 | `projects/*.html` | One page per project |
 | `css/style.css` | All styles |
 | `js/site.js` | Carousel, hero animation, gallery lightbox |
-| `assets/logo.svg` | **Placeholder logo.** Replace this file to change the logo everywhere |
+| `assets/logo.svg` | The logo, cropped to the wordmark with a transparent background (header and intro) |
+| `assets/favicon.svg` | The logo on a black rounded square, for the browser tab |
+| `assets/brand/` | The original logo file, untouched |
 | `assets/img/<project>/` | Renders copied from each project's repo, resized to WebP |
 
 Placeholder text is marked with `<!-- PLACEHOLDER -->` comments in the HTML, and with a dashed
