@@ -24,8 +24,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; height: auto; display: block; }
-/* product renders in greyscale, to keep the page black and white */
-.mono-img { filter: grayscale(1) contrast(1.08); }
 h1, h2, h3 { font-family: var(--mono); font-weight: 700; text-transform: uppercase; line-height: 1.1; letter-spacing: .01em; margin: 0; }
 p { margin: 0 0 1em; max-width: 62ch; }
 a { color: var(--fg); text-underline-offset: 4px; text-decoration-thickness: 1px; }
@@ -156,7 +154,7 @@ section { padding-block: clamp(56px, 8vw, 104px); }
 @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
 
 /* placeholder text: easy to spot, replace before launch */
-.ph { border-bottom: 1px dashed var(--dim); }
+.ph { border-bottom: 1px dashed var(--dim); width: fit-content; }
 
 /* ---------- project pages ---------- */
 .p-head h1 { font-size: clamp(36px, 6vw, 72px); margin-bottom: 14px; }
@@ -202,3 +200,34 @@ pre.chain { margin: 0; padding: 20px; border: var(--stroke) solid var(--fg); ove
 .lightbox img { max-height: 84vh; width: auto; margin: 0 auto; border: var(--stroke) solid var(--fg); }
 .lightbox p { text-align: center; color: var(--dim); font: 400 13px var(--mono); text-transform: uppercase; margin: 12px auto 0; }
 .lightbox button { position: fixed; top: 20px; right: 24px; background: var(--fg); color: var(--bg); border: 0; padding: 10px 14px; font: 700 13px/1 var(--mono); text-transform: uppercase; cursor: pointer; }
+
+/* ---------- about me / CV ---------- */
+.me { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.me h1 { font-size: clamp(36px, 5.6vw, 64px); margin-bottom: 14px; }
+.me .one { font: 700 clamp(17px, 2vw, 21px)/1.35 var(--mono); text-transform: uppercase; margin-bottom: 22px; }
+.me p { color: var(--dim); }
+.me p.big { color: var(--fg); font-size: 19px; }
+.me .btns { margin-top: 28px; }
+.photo { aspect-ratio: 4 / 5; display: grid; place-items: center; font: 700 14px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #555; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) { .me { grid-template-columns: 1fr; } .photo { max-width: 260px; } }
+
+.cv { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.cv li { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.cv .when { font: 400 13px/1.9 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--dim); }
+.cv b { display: block; font-weight: 500; }
+.cv span { color: var(--dim); }
+.cv p { margin: 6px 0 0; color: var(--dim); font-size: 15.5px; }
+@media (max-width: 560px) { .cv li { grid-template-columns: 1fr; } }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tags span { font: 400 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--fg); border: 1px solid var(--rule); padding: 6px 8px; }
+
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+.cards .frame { aspect-ratio: 16 / 10; overflow: hidden; display: grid; place-items: center; }
+.cards .frame img { width: 100%; height: 100%; object-fit: cover; }
+.cards .frame.noimg { font: 700 clamp(22px, 3vw, 34px)/1.1 var(--mono); text-transform: uppercase; text-align: center; color: #3c3c3c; padding: 20px; }
+.cards h3 { font-size: 20px; margin: 16px 0 8px; }
+.cards p { color: var(--dim); font-size: 15.5px; margin-bottom: 10px; }
+.cards a.more { font: 700 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+@media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }

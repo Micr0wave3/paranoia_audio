@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About me · paranoia audio</title>
+<meta name="description" content="The person behind paranoia audio: audio hardware, PCB design, embedded firmware and DSP. Skills, experience and other projects.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="paranoia audio"></a>
+    <nav aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="about.html" aria-current="page">About me</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== INTRO ===== -->
+  <section class="p-head">
+    <div class="wrap me">
+      <!-- PLACEHOLDER: replace with <img src="assets/img/me.jpg" alt="Your name"> -->
+      <div class="frame photo">Photo</div>
+      <div>
+        <!-- PLACEHOLDER: your name -->
+        <h1><span class="ph">Your name</span></h1>
+        <p class="one">Audio hardware, PCB design, embedded firmware and DSP.</p>
+        <p class="big">I design audio devices end to end: the schematic and the board, the firmware that runs on them, the signal processing, and the case that holds it all.</p>
+        <!-- PLACEHOLDER: a few lines about you: where you're based, what you study or do, what you're looking for -->
+        <p><span class="ph">Say where you're based, what you study or work on, and what kind of work or collaboration you're looking for.</span></p>
+        <p>paranoia audio is where I publish my audio projects. Everything is open source on GitHub, with an honest status of what's built and what's still on paper.</p>
+        <div class="btns">
+          <a class="btn" href="#contact">Contact</a>
+          <a class="btn line" href="https://github.com/Micr0wave3">GitHub</a>
+          <!-- PLACEHOLDER: add your CV as assets/cv.pdf, then uncomment:
+          <a class="btn line" href="assets/cv.pdf">CV (PDF)</a> -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Skills</h2>
+      <table class="spec">
+        <tr><th>Hardware</th><td>Schematic capture and 4-layer PCB layout in KiCad, controlled-impedance USB, low-noise analog supplies, production files for JLCPCB and LCSC, hand assembly and reflow</td></tr>
+        <tr><th>Firmware</th><td>XMOS xcore (XC and C, USB Audio Class 2.0), RP2040 on the Pico SDK with PIO, AVR / Arduino</td></tr>
+        <tr><th>DSP and audio</th><td>FIR and IIR filter design, room correction, automatic gain control, MATLAB</td></tr>
+        <tr><th>Software</th><td>Python (scripted schematic, PCB and CAD generation, measurement tools, unit tests), C, a Swift iPhone app, WebUSB</td></tr>
+        <tr><th>Mechanical</th><td>3D CAD, enclosures for CNC aluminium and 3D printing, STEP models</td></tr>
+        <!-- PLACEHOLDER: languages you speak -->
+        <tr><th>Languages</th><td><span class="ph">e.g. English (fluent), …</span></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Experience</h2>
+      <!-- PLACEHOLDER: replace with your real jobs, internships or roles; copy an <li> for more -->
+      <ul class="cv">
+        <li>
+          <span class="when ph">2026 – now</span>
+          <div><b>Founder, paranoia audio</b><span>Open-source audio hardware</span>
+            <p>Designing and publishing a USB-C DAC, a guitar sustainer and a room-correction processor: boards, firmware, DSP and enclosures.</p></div>
+        </li>
+        <li>
+          <span class="when ph">Year – year</span>
+          <div><b class="ph">Role</b><span class="ph">Company, city</span>
+            <p class="ph">One or two lines on what you did there.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Education</h2>
+      <!-- PLACEHOLDER: replace with your real education -->
+      <ul class="cv">
+        <li>
+          <span class="when ph">Year – year</span>
+          <div><b class="ph">Degree, programme</b><span class="ph">University, city</span>
+            <p class="ph">Relevant courses, thesis or focus.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== OTHER PROJECTS ===== -->
+  <section id="other">
+    <div class="wrap">
+      <h2 class="bar">Other projects</h2>
+      <div class="cards">
+        <article>
+          <div class="frame"><img src="assets/img/other/microwallet.webp" alt="microWallet, 3D render" loading="lazy"></div>
+          <h3>microWallet</h3>
+          <p>A minimalist card wallet: the same idea as the expensive metal ones, but printable at home. Open source, with STL files, renders and photos of the printed wallet.</p>
+          <div class="tags"><span>CAD</span><span>3D printing</span></div>
+          <p style="margin-top:14px"><a class="more" href="https://github.com/Micr0wave3/microWallet">GitHub →</a></p>
+        </article>
+        <article>
+          <div class="frame"><img src="assets/img/other/drone-mount.webp" alt="Action-camera mount on the TBS Source One frame, 3D render" loading="lazy"></div>
+          <h3>FPV drone upgrades</h3>
+          <p>3D-printed parts for the TBS Source One v5 FPV frame: an angled action-camera mount, an antenna holder and a camera wall mount.</p>
+          <div class="tags"><span>CAD</span><span>3D printing</span><span>FPV</span></div>
+          <p style="margin-top:14px"><a class="more" href="https://github.com/Micr0wave3/TBS_SO_PPE_EDITION">GitHub →</a></p>
+        </article>
+        <article>
+          <div class="frame noimg">8×8 LED<br>snowfall</div>
+          <h3>microBauble</h3>
+          <p>A digital Christmas-tree ornament: a tiny microcontroller drives an 8×8 LED matrix to simulate a stormy, snowy night.</p>
+          <div class="tags"><span>C++</span><span>MAX7219</span><span>Embedded</span></div>
+          <p style="margin-top:14px"><a class="more" href="https://github.com/Micr0wave3/microBauble">GitHub →</a></p>
+        </article>
+        <article>
+          <div class="frame noimg">In<br>progress</div>
+          <h3>ReverDelay</h3>
+          <!-- PLACEHOLDER: describe the plugin when there's something to show -->
+          <p><span class="ph">An audio plugin (VST), in progress.</span></p>
+          <div class="tags"><span>VST</span><span>DSP</span></div>
+          <p style="margin-top:14px"><a class="more" href="https://github.com/Micr0wave3/ReverDelayVST">GitHub →</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="wrap">
+      <h2 class="bar">Contact</h2>
+      <div class="cols">
+        <h3>Get in touch</h3>
+        <div>
+          <!-- PLACEHOLDER: add your contact email / LinkedIn -->
+          <p class="big">Write to <span class="ph">your-email@example.com</span>, or find me on <a href="https://github.com/Micr0wave3">GitHub</a> and <span class="ph">LinkedIn</span>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 paranoia audio</span>
+    <nav aria-label="Site">
+      <a href="projects/microdac.html">microDAC</a>
+      <a href="projects/parasustain.html">paraSustain</a>
+      <a href="projects/pararoom.html">paraRoom</a>
+      <a href="about.html">About me</a>
+      <a href="https://github.com/Micr0wave3">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

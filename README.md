@@ -14,6 +14,7 @@ The showcase website for paranoia audio's open-source audio hardware. It's a pla
 | Path | What |
 |---|---|
 | `index.html` | Main page: logo, project carousel, about, contact |
+| `about.html` | About me / CV: intro, skills, experience, education, other projects, contact |
 | `projects/*.html` | One page per project |
 | `css/style.css` | All styles |
 | `js/site.js` | Carousel and gallery image viewer |
@@ -21,6 +22,7 @@ The showcase website for paranoia audio's open-source audio hardware. It's a pla
 | `assets/favicon.svg` | The logo on a black rounded square, for the browser tab |
 | `assets/brand/` | The original logo file, untouched |
 | `assets/img/<project>/` | Renders copied from each project's repo, resized to WebP |
+| `assets/img/other/` | Images for the other projects on the About me page |
 
 Placeholder text is marked with `<!-- PLACEHOLDER -->` comments in the HTML, and with a dashed
 underline (`class="ph"`) where it shows on the page.
@@ -44,8 +46,8 @@ Then open http://localhost:8123.
 
 Black and white only, taken from the logo: square corners, thick white strokes, thin grey
 rules, and section titles in solid white bars (like the bar under the wordmark). Headings and
-labels use Space Mono, body text uses Inter. Product renders are shown in greyscale with the
-`mono-img` class; remove that class from an image to show it in colour.
+labels use Space Mono, body text uses Inter. The product renders are the only colour on the
+page.
 
 ## Publish with GitHub Pages
 
