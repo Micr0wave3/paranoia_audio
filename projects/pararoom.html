@@ -8,148 +8,131 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
-<body style="--pa:#f5d90a">
+<body>
 
-<header class="nav">
+<header class="top">
   <div class="wrap">
     <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="paranoia audio"></a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="../index.html#projects">← All projects</a>
-      <a href="#features">Features</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#specs">Specs</a>
-      <a href="#status">Status</a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">All projects</a>
+      <a href="https://github.com/Micr0wave3/paraRoom">GitHub</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section class="p-hero">
+  <section class="p-head">
     <div class="wrap">
-      <div>
-        <span class="status">Firmware 0.2 · routing the board</span>
-        <span class="kicker">03 · Room correction for studio monitors</span>
-        <h1>paraRoom</h1>
-        <p class="tag">Room correction that lives in the box.</p>
-        <p>A DIY processor that sits between your audio interface and your studio monitors. Measure the room once, and the corrected sound comes out of the box itself, from an xcore.ai chip, with no PC in the audio path. Two buttons switch between corrected and bypass, and between the desk and couch speaker pairs.</p>
-        <div class="btns">
-          <a class="btn primary" href="https://github.com/Micr0wave3/paraRoom">View on GitHub ↗</a>
-          <a class="btn" href="https://github.com/Micr0wave3/paraRoom/blob/main/docs/user-guide.md">User guide ↗</a>
-        </div>
+      <h1>paraRoom</h1>
+      <p class="one">Room correction that lives in the box.</p>
+      <p>A DIY processor that sits between your audio interface and your studio monitors. Measure the room once, and the corrected sound comes out of the box itself, from an xcore.ai chip, with no PC in the audio path. Two buttons switch between corrected and bypass, and between the desk and couch speaker pairs.</p>
+      <div class="btns">
+        <a class="btn" href="https://github.com/Micr0wave3/paraRoom">View on GitHub</a>
+        <a class="btn line" href="https://github.com/Micr0wave3/paraRoom/blob/main/docs/user-guide.md">User guide</a>
       </div>
-      <div class="frame"><img src="../assets/img/pararoom/case.webp" alt="paraRoom in its charcoal 3D-printed case with a yellow side plate and cyan keys"></div>
+      <div class="frame"><img class="mono-img contain" src="../assets/img/pararoom/case.webp" alt="paraRoom in its 3D-printed case"></div>
     </div>
   </section>
 
-  <div class="wrap">
-    <div class="stats">
-      <div><b>4096</b><span>taps of phase-correcting FIR per channel</span></div>
-      <div><b>2 in · 4 out</b><span>balanced ¼″ TRS, two monitor pairs on relays</span></div>
-      <div><b>20</b><span>EQ filters per channel, plus delay, trim and preamp</span></div>
-      <div><b>≈ $80</b><span>in parts per unit, board share and printed case included</span></div>
-    </div>
-  </div>
-
-  <section class="band">
+  <section>
     <div class="wrap">
-      <div class="section-head"><div><span class="kicker">How it fits</span><h2>An analog insert. The PC only sets it up.</h2></div></div>
-<pre class="chain">PC ──USB── MiniFuse 4 ──OUT 1/2 (TRS)──► <span class="hl">paraRoom</span> IN L/R ──► OUT A L/R ──► desk monitors
-                 ▲                              │      └────► OUT B L/R ──► couch monitors
-     measurement mic (input 1)               USB-C (power + config)</pre>
-      <p class="mute" style="margin-top:18px">Line level goes in, corrected line level comes out at unity gain. USB-C only carries power and settings: unplug the PC and it keeps playing.</p>
-    </div>
-  </section>
-
-  <section class="band" id="features">
-    <div class="wrap">
-      <div class="section-head"><div><span class="kicker">Features</span><h2>Two buttons, a lot of DSP.</h2></div></div>
-      <div class="grid-3">
-        <div class="card"><span class="ico">CORR</span><h3>Correction on / off</h3><p>Switches between the correction and a level-matched digital bypass, so you hear the correction rather than a change in loudness.</p></div>
-        <div class="card"><span class="ico">A/B</span><h3>Two monitor pairs</h3><p>One button moves between the desk pair and the couch pair, each with its own correction. Hold it for 1.5 s to mute.</p></div>
-        <div class="card"><span class="ico">EQ</span><h3>Per-pair profiles</h3><p>Up to 20 biquads per channel, plus delay, trim, a preamp and a bypass level, stored for each pair.</p></div>
-        <div class="card"><span class="ico">PHASE</span><h3>Fixes timing, not just level</h3><p>A 4096-tap FIR per channel lines up what a two-way speaker delivers at different times around its crossover. Runs on the xcore's vector unit. Experimental.</p></div>
-        <div class="card"><span class="ico">METER</span><h3>Live meters</h3><p>Levels, overs and per-thread CPU load. The Correction light flashes when the output clips.</p></div>
-        <div class="card"><span class="ico">ABX</span><h3>Blind test built in</h3><p>Compare the correction against a level- and time-matched bypass without knowing which is which.</p></div>
-        <div class="card"><span class="ico">TOOLS</span><h3>Measure, design, upload</h3><p>A PC tool runs the sweep with a measurement mic, designs the correction and uploads it to the box over USB.</p></div>
-        <div class="card"><span class="ico">SAFE</span><h3>Mutes itself</h3><p>A hardware supervisor opens the relays when USB power sags, and the box mutes when the PC goes to sleep.</p></div>
-        <div class="card"><span class="ico">GEN</span><h3>Generated, not drawn</h3><p>The schematic, board, 3D models and case all come out of Python scripts, with automatic checks after every change.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="gallery">
-    <div class="wrap">
-      <div class="section-head"><div><span class="kicker">Gallery</span><h2>Case and board.</h2></div><p class="small">Renders of the 3D-printable case and the 4-layer board. Click to enlarge.</p></div>
-      <div class="gallery two" data-gallery>
-        <button type="button" class="contain"><img src="../assets/img/pararoom/case.webp" alt="paraRoom case, front" loading="lazy"><span>The case</span></button>
-        <button type="button" class="contain"><img src="../assets/img/pararoom/case-open.webp" alt="paraRoom case opened, board inside" loading="lazy"><span>Opened up</span></button>
-        <button type="button" class="contain"><img src="../assets/img/pararoom/case-back.webp" alt="paraRoom case, back panel with TRS jacks" loading="lazy"><span>Back panel</span></button>
-        <button type="button" class="contain"><img src="../assets/img/pararoom/board.webp" alt="paraRoom 4-layer board, 3D render" loading="lazy"><span>The board</span></button>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="specs">
-    <div class="wrap about">
-      <div><span class="kicker">Specs</span><h2>On paper.</h2><p class="small" style="margin-top:14px">Design values, tested on simulated rooms. Real-room results come after bring-up.</p></div>
-      <table class="specs">
+      <h2 class="bar">Specs</h2>
+      <table class="spec">
         <tr><th>Processor</th><td>XMOS xcore.ai XU316</td></tr>
         <tr><th>Codec</th><td>AKM AK4619</td></tr>
         <tr><th>Inputs</th><td>2 balanced line, ¼″ TRS</td></tr>
-        <tr><th>Outputs</th><td>4 balanced line, ¼″ TRS: pair A or pair B via relays</td></tr>
-        <tr><th>Correction</th><td>20 biquads per channel, delay, trim, preamp; 4096-tap FIR (experimental)</td></tr>
+        <tr><th>Outputs</th><td>4 balanced line, ¼″ TRS: pair A or pair B, switched by relays</td></tr>
+        <tr><th>Correction</th><td>20 EQ filters per channel, delay, trim, preamp; 4096-tap FIR (experimental)</td></tr>
         <tr><th>Power and setup</th><td>USB-C</td></tr>
         <tr><th>Board</th><td>4 layers, 120 × 95 mm</td></tr>
         <tr><th>Case</th><td>3D-printed, 4 × M3 bolts and heat-set inserts</td></tr>
+        <tr><th>Parts cost</th><td>About $80 per unit, with the case</td></tr>
         <tr><th>Firmware</th><td>0.2.0</td></tr>
       </table>
     </div>
   </section>
 
-  <section class="band" id="status">
+  <section>
     <div class="wrap">
-      <div class="section-head"><div><span class="kicker">Status</span><h2>Where it stands.</h2></div></div>
-      <p class="lede" style="margin-bottom:28px">The schematic is clean and the board is auto-routed, with six short connections at the processor still to route by hand. The firmware core and PC tools are tested on simulated rooms; the xcore layer hasn't been compiled yet.</p>
-      <div class="grid-3">
-        <div class="card"><h3>Hardware</h3><ul class="checklist">
-          <li class="done">Schematic generated, ERC clean</li>
-          <li class="done">BOM at $79.94 per unit</li>
-          <li class="done">PCB auto-routed, DRC 0 errors</li>
-          <li class="done">Case modelled, no collisions</li>
-          <li>Route the last 6 connections by hand</li>
-          <li>Print the case</li>
-        </ul></div>
-        <div class="card"><h3>Firmware</h3><ul class="checklist">
-          <li class="done">C core 0.2.0, 116 checks passing</li>
-          <li class="done">FIR bit-exact with the vector-unit maths</li>
-          <li class="done">xcore layer written</li>
-          <li>First build with the XMOS tools</li>
-          <li>Run on a real board</li>
-        </ul></div>
-        <div class="card"><h3>PC tools</h3><ul class="checklist">
-          <li class="done">Sweep, design and upload, 40 tests</li>
-          <li class="done">Phase design, meters and ABX</li>
-          <li class="done">USB protocol tested on a fake device</li>
-          <li>Measure a real room</li>
-        </ul></div>
+      <h2 class="bar">How it fits</h2>
+<pre class="chain">PC ──USB── MiniFuse 4 ──OUT 1/2 (TRS)──► paraRoom IN L/R ──► OUT A L/R ──► desk monitors
+                 ▲                              │      └────► OUT B L/R ──► couch monitors
+     measurement mic (input 1)               USB-C (power + config)</pre>
+      <p class="dim" style="margin-top:20px">Line level in, corrected line level out at unity gain. USB-C only carries power and settings: unplug the PC and it keeps playing.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Features</h2>
+      <ul class="list two">
+        <li>Correction on / off. <span>Switches to a level-matched bypass, so you hear the correction, not a change in loudness.</span></li>
+        <li>Two monitor pairs. <span>One button moves between the desk and couch pairs, each with its own correction. Hold to mute.</span></li>
+        <li>Fixes timing, not just level. <span>A 4096-tap FIR per channel lines up a two-way speaker around its crossover. Experimental.</span></li>
+        <li>Live meters. <span>Levels, overs and CPU load. The Correction light flashes when the output clips.</span></li>
+        <li>Blind test built in. <span>Compare the correction against a matched bypass without knowing which is which.</span></li>
+        <li>Measure, design, upload. <span>A PC tool runs the sweep, designs the correction and sends it to the box over USB.</span></li>
+        <li>Mutes itself. <span>The relays open when USB power sags or the PC goes to sleep.</span></li>
+        <li>Generated, not drawn. <span>Schematic, board, 3D models and case all come out of Python scripts with automatic checks.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Gallery</h2>
+      <div class="gallery" data-gallery>
+        <button type="button"><div class="frame"><img class="mono-img contain" src="../assets/img/pararoom/case-open.webp" alt="paraRoom case opened, board inside" loading="lazy"></div><span>Case, open</span></button>
+        <button type="button"><div class="frame"><img class="mono-img contain" src="../assets/img/pararoom/case-back.webp" alt="paraRoom case, back panel with TRS jacks" loading="lazy"></div><span>Back panel</span></button>
+        <button type="button"><div class="frame"><img class="mono-img contain" src="../assets/img/pararoom/board.webp" alt="paraRoom 4-layer board, 3D render" loading="lazy"></div><span>Board</span></button>
+        <button type="button"><div class="frame"><img class="mono-img contain" src="../assets/img/pararoom/case.webp" alt="paraRoom case, front" loading="lazy"></div><span>Case, closed</span></button>
       </div>
     </div>
   </section>
 
-  <section class="band">
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Status</h2>
+      <p>The schematic is clean and the board is auto-routed, with six short connections at the processor still to route by hand. The firmware core and PC tools are tested on simulated rooms; the xcore part of the firmware hasn't been compiled yet.</p>
+      <div class="status">
+        <div>
+          <h3>Done</h3>
+          <ul class="list">
+            <li>Schematic, ERC clean, BOM $79.94 per unit</li>
+            <li>Board auto-routed, DRC 0 errors</li>
+            <li>Case modelled, no collisions with the board</li>
+            <li>Firmware core 0.2.0, 116 checks passing</li>
+            <li>PC tools, 40 tests passing</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Next</h3>
+          <ul class="list todo">
+            <li>Route the last 6 connections by hand</li>
+            <li>Print the case</li>
+            <li>First build with the XMOS tools</li>
+            <li>Run on a real board</li>
+            <li>Measure a real room</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap pager">
-      <a href="parasustain.html" style="--c:#6ee07b"><small>← Previous</small><b>paraSustain</b></a>
-      <a href="microdac.html" style="--c:#19e3ef"><small>Next →</small><b>microDAC</b></a>
+      <a class="btn line" href="parasustain.html">← paraSustain</a>
+      <a class="btn line" href="microdac.html">microDAC →</a>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <span>© 2026 paranoia audio · open hardware</span>
+    <span>© 2026 paranoia audio</span>
     <nav aria-label="Projects">
       <a href="microdac.html">microDAC</a>
       <a href="parasustain.html">paraSustain</a>

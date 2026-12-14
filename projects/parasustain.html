@@ -8,143 +8,129 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
-<body style="--pa:#6ee07b">
+<body>
 
-<header class="nav">
+<header class="top">
   <div class="wrap">
     <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="paranoia audio"></a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="../index.html#projects">← All projects</a>
-      <a href="#features">Features</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#specs">Specs</a>
-      <a href="#status">Status</a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">All projects</a>
+      <a href="https://github.com/Micr0wave3/paraSustain">GitHub</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section class="p-hero">
+  <section class="p-head">
     <div class="wrap">
-      <div>
-        <span class="status">Design complete · not built yet</span>
-        <span class="kicker">02 · Guitar sustainer</span>
-        <h1>paraSustain</h1>
-        <p class="tag">Notes that ring for as long as you want.</p>
-        <p>A DIY sustainer for humbucker guitars: Les Paul, SG, anything HH. It listens to the bridge pickup, and a driver coil in the neck position pushes the strings magnetically, in step with their own vibration. Three modes: fundamental, harmonic and mix.</p>
-        <div class="btns">
-          <a class="btn primary" href="https://github.com/Micr0wave3/paraSustain">View on GitHub ↗</a>
-          <a class="btn" href="https://github.com/Micr0wave3/paraSustain/blob/main/docs/paraSustain-guide.pdf">Build guide (PDF) ↗</a>
-        </div>
+      <h1>paraSustain</h1>
+      <p class="one">Notes that ring for as long as you want.</p>
+      <p>A DIY sustainer for humbucker guitars: Les Paul, SG, anything HH. It listens to the bridge pickup, and a driver coil in the neck position pushes the strings magnetically, in step with their own vibration. Three modes: fundamental, harmonic and mix.</p>
+      <div class="btns">
+        <a class="btn" href="https://github.com/Micr0wave3/paraSustain">View on GitHub</a>
+        <a class="btn line" href="https://github.com/Micr0wave3/paraSustain/blob/main/docs/paraSustain-guide.pdf">Build guide (PDF)</a>
       </div>
-      <div class="frame"><img src="../assets/img/parasustain/board-top.webp" alt="paraSustain v1.1 board, top side, green solder mask, 3D render"></div>
+      <div class="frame"><img class="mono-img" src="../assets/img/parasustain/board-top.webp" alt="paraSustain v1.1 board, top side, 3D render"></div>
     </div>
   </section>
 
-  <div class="wrap">
-    <div class="stats">
-      <div><b>3 modes</b><span>fundamental, harmonic and mix</span></div>
-      <div><b>67 × 40</b><span>millimetres, 4 layers, four M3 mounting holes</span></div>
-      <div><b>8–10 h</b><span>of sustain on a 9 V battery (an estimate)</span></div>
-      <div><b>≈ $10</b><span>in parts, built for factory assembly at JLCPCB</span></div>
-    </div>
-  </div>
-
-  <section class="band">
+  <section>
     <div class="wrap">
-      <div class="section-head"><div><span class="kicker">How it works</span><h2>A feedback loop through the strings.</h2></div></div>
-<pre class="chain"> string ──► bridge pickup ──► buffer ──► ADC ──► <span class="hl">RP2040 (DSP)</span> ──► class-D amp ──► <span class="hl">driver coil</span> ──┐
-   ▲                                                                                          │
-   └──────────────────────────── magnetic force on the string ◄───────────────────────────────┘</pre>
-    </div>
-  </section>
-
-  <section class="band" id="features">
-    <div class="wrap">
-      <div class="section-head"><div><span class="kicker">Features</span><h2>Infinite sustain, no dead guitar.</h2></div></div>
-      <div class="grid-3">
-        <div class="card"><span class="ico">DSP</span><h3>RP2040 brain</h3><p>Automatic gain control holds the string at a set loudness, and a phase-lead filter makes up for the coil's lag.</p></div>
-        <div class="card"><span class="ico">INPUT</span><h3>Clean pickup tap</h3><p>A TLV9062 high-impedance buffer feeds a PCM1808 24-bit ADC, so the board listens without loading the pickup.</p></div>
-        <div class="card"><span class="ico">DRIVE</span><h3>Class-D coil driver</h3><p>A MAX98357A I²S amplifier drives a hand-wound coil that pushes the strings magnetically.</p></div>
-        <div class="card"><span class="ico">SAFE</span><h3>Passive output stays passive</h3><p>The board only listens to the pickup, so a dead battery never silences the guitar.</p></div>
-        <div class="card"><span class="ico">POWER</span><h3>Plug in to switch on</h3><p>A stereo output jack switches the 9 V battery on when you plug in a cable, like an active pickup.</p></div>
-        <div class="card"><span class="ico">CONTROLS</span><h3>Uses your guitar's controls</h3><p>On/off, a 3-way mode switch, an intensity pot and a bi-colour LED, all of which can reuse the existing toggle and pots.</p></div>
-        <div class="card"><span class="ico">TUNE</span><h3>Tunable live</h3><p>Every DSP parameter can be changed from a USB serial console while you play, then saved in flash.</p></div>
-        <div class="card"><span class="ico">UPDATE</span><h3>Drag-and-drop firmware</h3><p>Updates go over USB-C: copy a .uf2 file onto the drive that appears. No programmer needed.</p></div>
-        <div class="card"><span class="ico">COIL</span><h3>Make your own driver</h3><p>The guide walks through the coil: a steel blade, a printed bobbin, 200 turns of 0.28 mm wire and two magnets.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="gallery">
-    <div class="wrap">
-      <div class="section-head"><div><span class="kicker">Gallery</span><h2>The board.</h2></div><p class="small">KiCad renders of v1.1. Click to enlarge. <span class="ph">Photos of the built board and coil go here.</span></p></div>
-      <div class="gallery two" data-gallery>
-        <button type="button"><img src="../assets/img/parasustain/board-top.webp" alt="paraSustain board, top side" loading="lazy"><span>Top side</span></button>
-        <button type="button"><img src="../assets/img/parasustain/board-bottom.webp" alt="paraSustain board, bottom side" loading="lazy"><span>Bottom side</span></button>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="specs">
-    <div class="wrap about">
-      <div><span class="kicker">Specs</span><h2>On paper.</h2><p class="small" style="margin-top:14px">Design values. Current draw and DSP defaults get measured and tuned on the guitar.</p></div>
-      <table class="specs">
+      <h2 class="bar">Specs</h2>
+      <table class="spec">
         <tr><th>Fits</th><td>Humbucker guitars: Les Paul, SG, HH</td></tr>
+        <tr><th>Modes</th><td>Fundamental, harmonic, mix</td></tr>
         <tr><th>Microcontroller</th><td>Raspberry Pi RP2040</td></tr>
-        <tr><th>ADC</th><td>TI PCM1808, 24-bit</td></tr>
-        <tr><th>Pickup buffer</th><td>TI TLV9062, high impedance</td></tr>
+        <tr><th>ADC</th><td>TI PCM1808, 24-bit, after a TLV9062 high-impedance buffer</td></tr>
         <tr><th>Coil driver</th><td>MAX98357A I²S class-D amplifier</td></tr>
-        <tr><th>Power</th><td>9 V battery, switched by a TRS output jack, ≈ 8–10 h (est.)</td></tr>
-        <tr><th>Board</th><td>67 × 40 mm, 4 layers, 4 × M3</td></tr>
-        <tr><th>Firmware</th><td>C on the Pico SDK, v1.1, USB serial console</td></tr>
+        <tr><th>Power</th><td>9 V battery, switched by a TRS output jack, about 8–10 h (estimate)</td></tr>
+        <tr><th>Board</th><td>67 × 40 mm, 4 layers, four M3 holes</td></tr>
+        <tr><th>Parts cost</th><td>About $10</td></tr>
+        <tr><th>Firmware</th><td>C on the Pico SDK, v1.1</td></tr>
         <tr><th>License</th><td>MIT</td></tr>
       </table>
     </div>
   </section>
 
-  <section class="band" id="status">
+  <section>
     <div class="wrap">
-      <div class="section-head"><div><span class="kicker">Status</span><h2>Where it stands.</h2></div></div>
-      <p class="lede" style="margin-bottom:28px">The design is complete, but nothing has been built yet. The firmware compiles with no warnings and its DSP and I²S code pass Python model tests. It hasn't run on a real board, and the DSP defaults still need tuning on a guitar.</p>
-      <div class="grid-3">
-        <div class="card"><h3>Done</h3><ul class="checklist">
-          <li class="done">Schematic and 4-layer board</li>
-          <li class="done">JLCPCB gerbers, BOM and placement files</li>
-          <li class="done">Firmware compiles cleanly</li>
-          <li class="done">DSP and I²S model tests pass</li>
-          <li class="done">Illustrated build and user guide</li>
-        </ul></div>
-        <div class="card"><h3>Next: build</h3><ul class="checklist">
-          <li>Order and assemble the boards</li>
-          <li>Wind the driver coil</li>
-          <li>Bench bring-up and current draw</li>
-          <li>Fit it to a guitar</li>
-        </ul></div>
-        <div class="card"><h3>Then: tune</h3><ul class="checklist">
-          <li>Polarity test and phase lead</li>
-          <li>Tame squeal and weak high strings</li>
-          <li>Measure the real loop delay</li>
-          <li>Publish a ready-to-flash release</li>
-        </ul></div>
+      <h2 class="bar">How it works</h2>
+<pre class="chain"> string ──► bridge pickup ──► buffer ──► ADC ──► RP2040 (DSP) ──► class-D amp ──► driver coil ──┐
+   ▲                                                                                         │
+   └──────────────────────────── magnetic force on the string ◄──────────────────────────────┘</pre>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Features</h2>
+      <ul class="list two">
+        <li>Automatic gain. <span>Holds the string at a set loudness, with a phase-lead filter to make up for the coil's lag.</span></li>
+        <li>Passive output stays passive. <span>The board only listens, so a dead battery never silences the guitar.</span></li>
+        <li>Plug in to switch on. <span>A stereo output jack turns the battery on when a cable goes in.</span></li>
+        <li>Uses your guitar's controls. <span>On/off, mode, intensity and a status LED can reuse the existing toggle and pots.</span></li>
+        <li>Tunable live. <span>Every DSP setting can be changed from a USB serial console while you play, then saved.</span></li>
+        <li>Drag-and-drop updates. <span>Copy a firmware file onto the USB drive that appears. No programmer needed.</span></li>
+        <li>Make your own driver. <span>The guide covers the coil: a steel blade, a bobbin, 200 turns of wire and two magnets.</span></li>
+        <li>Factory assembly. <span>Gerbers, BOM and placement files ready for JLCPCB.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Gallery</h2>
+      <div class="gallery" data-gallery>
+        <button type="button"><div class="frame"><img class="mono-img" src="../assets/img/parasustain/board-top.webp" alt="paraSustain board, top side" loading="lazy"></div><span>Board, top</span></button>
+        <button type="button"><div class="frame"><img class="mono-img" src="../assets/img/parasustain/board-bottom.webp" alt="paraSustain board, bottom side" loading="lazy"></div><span>Board, bottom</span></button>
+      </div>
+      <!-- PLACEHOLDER: photos of the built board, coil and installation go here -->
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Status</h2>
+      <p>The design is complete, but nothing has been built yet. The firmware compiles with no warnings and its DSP and I²S code pass Python model tests. It hasn't run on a real board, and the DSP settings still need tuning on a guitar.</p>
+      <div class="status">
+        <div>
+          <h3>Done</h3>
+          <ul class="list">
+            <li>Schematic and 4-layer board</li>
+            <li>JLCPCB gerbers, BOM and placement files</li>
+            <li>Firmware compiles cleanly</li>
+            <li>DSP and I²S model tests pass</li>
+            <li>Illustrated build and user guide</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Next</h3>
+          <ul class="list todo">
+            <li>Order and assemble the boards</li>
+            <li>Wind the driver coil</li>
+            <li>Bench bring-up and current draw</li>
+            <li>Fit it to a guitar and tune it</li>
+            <li>Publish a ready-to-flash release</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="band">
+  <section>
     <div class="wrap pager">
-      <a href="microdac.html" style="--c:#19e3ef"><small>← Previous</small><b>microDAC</b></a>
-      <a href="pararoom.html" style="--c:#f5d90a"><small>Next →</small><b>paraRoom</b></a>
+      <a class="btn line" href="microdac.html">← microDAC</a>
+      <a class="btn line" href="pararoom.html">paraRoom →</a>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <span>© 2026 paranoia audio · open hardware</span>
+    <span>© 2026 paranoia audio</span>
     <nav aria-label="Projects">
       <a href="microdac.html">microDAC</a>
       <a href="parasustain.html">paraSustain</a>

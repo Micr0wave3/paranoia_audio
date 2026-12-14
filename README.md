@@ -13,10 +13,10 @@ The showcase website for paranoia audio's open-source audio hardware. It's a pla
 
 | Path | What |
 |---|---|
-| `index.html` | Main page: hero, project carousel, about, lab log, contact |
+| `index.html` | Main page: logo, project carousel, about, contact |
 | `projects/*.html` | One page per project |
 | `css/style.css` | All styles |
-| `js/site.js` | Carousel, hero animation, gallery lightbox |
+| `js/site.js` | Carousel and gallery image viewer |
 | `assets/logo.svg` | The logo, cropped to the wordmark with a transparent background (header and intro) |
 | `assets/favicon.svg` | The logo on a black rounded square, for the browser tab |
 | `assets/brand/` | The original logo file, untouched |
@@ -36,10 +36,16 @@ Then open http://localhost:8123.
 ## Add a project
 
 1. Put its renders in `assets/img/<name>/`.
-2. Copy one of the pages in `projects/` and change the text, images and accent colour
-   (`--pa` on `<body>`).
-3. In `index.html`, add a `<article class="slide">` to the carousel and a button to the picker
+2. Copy one of the pages in `projects/` and change the text and images.
+3. In `index.html`, add an `<article class="slide">` to the carousel and a button to the tabs
    above it, in the same position.
+
+## Style
+
+Black and white only, taken from the logo: square corners, thick white strokes, thin grey
+rules, and section titles in solid white bars (like the bar under the wordmark). Headings and
+labels use Space Mono, body text uses Inter. Product renders are shown in greyscale with the
+`mono-img` class; remove that class from an image to show it in colour.
 
 ## Publish with GitHub Pages
 
