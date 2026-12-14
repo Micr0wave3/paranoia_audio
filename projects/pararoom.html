@@ -10,6 +10,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/fx.css">
+<script>(function(){var h=document.documentElement;h.classList.add("fx");try{if(!sessionStorage.getItem("pa-booted")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("fx-boot")}catch(e){}})();</script>
+
 </head>
 <body>
 
@@ -86,10 +89,10 @@
     <div class="wrap">
       <h2 class="bar">Gallery</h2>
       <div class="gallery" data-gallery>
-        <button type="button"><div class="frame"><img class="contain" src="../assets/img/pararoom/case-open.webp" alt="paraRoom case opened, board inside" loading="lazy"></div><span>Case, open</span></button>
-        <button type="button"><div class="frame"><img class="contain" src="../assets/img/pararoom/case-back.webp" alt="paraRoom case, back panel with TRS jacks" loading="lazy"></div><span>Back panel</span></button>
-        <button type="button"><div class="frame"><img class="contain" src="../assets/img/pararoom/board.webp" alt="paraRoom 4-layer board, 3D render" loading="lazy"></div><span>Board</span></button>
-        <button type="button"><div class="frame"><img class="contain" src="../assets/img/pararoom/case.webp" alt="paraRoom case, front" loading="lazy"></div><span>Case, closed</span></button>
+        <button type="button" data-cursor="Zoom"><div class="frame"><img class="contain" src="../assets/img/pararoom/case-open.webp" alt="paraRoom case opened, board inside" loading="lazy"></div><span>Case, open</span></button>
+        <button type="button" data-cursor="Zoom"><div class="frame"><img class="contain" src="../assets/img/pararoom/case-back.webp" alt="paraRoom case, back panel with TRS jacks" loading="lazy"></div><span>Back panel</span></button>
+        <button type="button" data-cursor="Zoom"><div class="frame"><img class="contain" src="../assets/img/pararoom/board.webp" alt="paraRoom 4-layer board, 3D render" loading="lazy"></div><span>Board</span></button>
+        <button type="button" data-cursor="Zoom"><div class="frame"><img class="contain" src="../assets/img/pararoom/case.webp" alt="paraRoom case, front" loading="lazy"></div><span>Case, closed</span></button>
       </div>
     </div>
   </section>
@@ -145,5 +148,6 @@
 </footer>
 
 <script src="../js/site.js"></script>
+<script src="../js/fx.js"></script>
 </body>
 </html>

@@ -52,3 +52,10 @@ page.
 ## Publish with GitHub Pages
 
 In the repository's **Settings → Pages**, set the source to the `main` branch, root folder.
+
+## Experimental branch
+
+The `experimental` branch adds an effects layer on top of the plain site, in `css/fx.css` and `js/fx.js`:
+a boot screen on the first visit, an animated logo, a ridgeline field that reacts to the mouse, opt-in generated sound with an LED spectrum meter,
+a custom cursor, scroll reveals, text scramble, marquees, counters, a carousel autoplay and page wipes.
+It respects `prefers-reduced-motion`, and the plain site still works without JavaScript.
