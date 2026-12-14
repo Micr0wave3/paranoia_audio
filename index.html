@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>paranoia audio · open hardware for listeners</title>
+<meta name="description" content="paranoia audio designs open-source audio hardware: a pocket USB-C DAC, a guitar sustainer and a room-correction box.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt=""><span>paranoia<b>.</b>audio</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#log">Lab log</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/Micr0wave3">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <canvas data-scope aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div>
+        <span class="kicker">Open-source audio hardware</span>
+        <h1>paranoia<b>.</b><br>audio</h1>
+        <!-- PLACEHOLDER tagline: change to your own -->
+        <p class="tag">Hardware for people who listen too closely.</p>
+        <!-- PLACEHOLDER intro -->
+        <p class="lede mute">Small audio devices, designed from the schematic up: a DAC that clips to your phone, a sustainer that keeps your guitar ringing, a box that fixes your room. Every board, firmware and tool is published in the open.</p>
+        <div class="btns">
+          <a class="btn primary" href="#projects">See the projects <span class="arr">→</span></a>
+          <a class="btn" href="https://github.com/Micr0wave3">GitHub ↗</a>
+        </div>
+      </div>
+      <!-- LOGO SLOT: assets/logo.svg is a placeholder -->
+      <div class="logo-slot"><img src="assets/logo.svg" alt="paranoia audio logo"></div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECT CAROUSEL ===== -->
+  <section class="band" id="projects">
+    <div class="wrap section-head">
+      <div>
+        <span class="kicker">Projects</span>
+        <h2>Three devices on the bench.</h2>
+      </div>
+      <div class="picker" role="tablist" aria-label="Choose a project" data-picker>
+        <button role="tab" style="--c:#19e3ef">microDAC</button>
+        <button role="tab" style="--c:#6ee07b">paraSustain</button>
+        <button role="tab" style="--c:#f5d90a">paraRoom</button>
+        <button role="tab" style="--c:#9b9ea8">next</button>
+      </div>
+    </div>
+
+    <div class="carousel" data-carousel>
+      <div class="track" tabindex="0" aria-label="Projects, use left and right arrow keys">
+
+        <!-- 01 microDAC -->
+        <article class="slide" style="--c:#19e3ef">
+          <div class="slide-media">
+            <img src="assets/img/microdac/board-iso.webp" alt="microDAC rev 3.2 board, black solder mask, 3D render" loading="eager">
+            <span class="slide-num">01 / 03</span>
+          </div>
+          <div class="slide-body">
+            <span class="status">Rev 3.2 ordered · bring-up next</span>
+            <h3>microDAC <span class="mute">Zver Edition</span></h3>
+            <p class="tagline">A hi-fi USB-C DAC the size of a MagSafe wallet.</p>
+            <p>Clips to the back of your phone, plays bit-exact up to 32-bit / 384 kHz and DSD, and lets the phone charge while you listen.</p>
+            <ul class="facts">
+              <li><b>32 / 384</b>bit-exact PCM, plus DSD</li>
+              <li><b>130 dB</b>DAC dynamic range</li>
+              <li><b>64 × 95 mm</b>MagSafe-wallet size</li>
+              <li><b>80 LEDs</b>spectrum display</li>
+            </ul>
+            <div class="btns">
+              <a class="btn primary" href="projects/microdac.html">Explore <span class="arr">→</span></a>
+              <a class="btn" href="https://github.com/Micr0wave3/microDAC_Zver_Edition">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 paraSustain -->
+        <article class="slide" style="--c:#6ee07b">
+          <div class="slide-media">
+            <img src="assets/img/parasustain/board-top.webp" alt="paraSustain v1.1 board, top side, 3D render" loading="lazy">
+            <span class="slide-num">02 / 03</span>
+          </div>
+          <div class="slide-body">
+            <span class="status">Design complete · not built yet</span>
+            <h3>paraSustain</h3>
+            <p class="tagline">Notes that ring for as long as you want.</p>
+            <p>A DIY sustainer for humbucker guitars. It listens to the bridge pickup and a driver coil pushes the strings magnetically, in step with their own vibration.</p>
+            <ul class="facts">
+              <li><b>3 modes</b>fundamental, harmonic, mix</li>
+              <li><b>RP2040</b>DSP with auto gain</li>
+              <li><b>9 V</b>about 8–10 h (est.)</li>
+              <li><b>≈ $10</b>in parts</li>
+            </ul>
+            <div class="btns">
+              <a class="btn primary" href="projects/parasustain.html">Explore <span class="arr">→</span></a>
+              <a class="btn" href="https://github.com/Micr0wave3/paraSustain">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 paraRoom -->
+        <article class="slide" style="--c:#f5d90a">
+          <div class="slide-media">
+            <img class="contain" src="assets/img/pararoom/case.webp" alt="paraRoom in its charcoal 3D-printed case with cyan keys" loading="lazy">
+            <span class="slide-num">03 / 03</span>
+          </div>
+          <div class="slide-body">
+            <span class="status">Firmware 0.2 · routing the board</span>
+            <h3>paraRoom</h3>
+            <p class="tagline">Room correction that lives in the box.</p>
+            <p>Sits between your audio interface and your studio monitors. Measure the room once; the correction runs on the box, with no PC in the audio path.</p>
+            <ul class="facts">
+              <li><b>4096 taps</b>phase-correcting FIR</li>
+              <li><b>2 in · 4 out</b>balanced TRS, A/B pairs</li>
+              <li><b>xcore.ai</b>XMOS XU316 DSP</li>
+              <li><b>≈ $80</b>in parts, with case</li>
+            </ul>
+            <div class="btns">
+              <a class="btn primary" href="projects/pararoom.html">Explore <span class="arr">→</span></a>
+              <a class="btn" href="https://github.com/Micr0wave3/paraRoom">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 placeholder for the next project -->
+        <article class="slide soon" style="--c:#9b9ea8">
+          <div class="slide-media">
+            <span class="soon-mark">04</span>
+          </div>
+          <div class="slide-body">
+            <span class="status">In the lab</span>
+            <h3>Next project</h3>
+            <!-- PLACEHOLDER: replace with the next device when it's ready to show -->
+            <p class="tagline">Something new is on the bench.</p>
+            <p>The next device is still a schematic and a pile of datasheets. Follow along on GitHub to see it when the first renders land.</p>
+            <div class="btns">
+              <a class="btn" href="https://github.com/Micr0wave3">Follow on GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="car-ctrl">
+        <button class="car-btn" type="button" data-prev aria-label="Previous project">←</button>
+        <div class="dots" aria-hidden="true"></div>
+        <button class="car-btn" type="button" data-next aria-label="Next project">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="band" id="about">
+    <div class="wrap about">
+      <div>
+        <span class="kicker">About</span>
+        <h2>One bench, open schematics.</h2>
+      </div>
+      <div>
+        <!-- PLACEHOLDER: write your own story here -->
+        <p class="lede"><span class="ph">paranoia audio is a one-person hardware studio.</span> It started with wanting better sound than the gear on the shelf, and the habit of opening that gear up to see why it wasn't.</p>
+        <p class="mute"><span class="ph">Say who you are, where you're based and how you got into audio here.</span> This is a showcase, not a shop: nothing here is for sale yet. Each project lives on GitHub with its KiCad files, firmware, tools and an honest status, so anyone can read it, build it or tell me where I got it wrong.</p>
+      </div>
+    </div>
+
+    <div class="wrap" style="margin-top:clamp(32px,5vw,56px)">
+      <div class="grid-3">
+        <div class="card">
+          <span class="ico">01 / OPEN</span>
+          <h3>Open hardware</h3>
+          <p>Schematics, board layouts, firmware and the scripts that generate them are all public on GitHub.</p>
+        </div>
+        <div class="card">
+          <span class="ico">02 / HONEST</span>
+          <h3>Status, not hype</h3>
+          <p>Every project page says what is done, what is only simulated and what still has to be measured on a real board.</p>
+        </div>
+        <div class="card">
+          <span class="ico">03 / BUILDABLE</span>
+          <h3>Built to be built</h3>
+          <p>Boards are laid out for JLCPCB and LCSC parts, with BOMs and assembly notes so you can order and solder your own.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LAB LOG ===== -->
+  <section class="band" id="log">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Lab log</span>
+          <h2>What's happening on the bench.</h2>
+        </div>
+      </div>
+      <!-- PLACEHOLDER: update with real dates and news -->
+      <ul class="log">
+        <li>
+          <span class="when">Dec 2026</span>
+          <span class="what"><b>paraRoom firmware 0.2</b><span>Mixed-phase correction with a 4096-tap FIR, live meters and a blind ABX test.</span></span>
+          <a href="projects/pararoom.html">Read →</a>
+        </li>
+        <li>
+          <span class="when">Dec 2026</span>
+          <span class="what"><b>paraSustain v1.1 design complete</b><span>Firmware compiles cleanly and passes its DSP model tests. Boards next.</span></span>
+          <a href="projects/parasustain.html">Read →</a>
+        </li>
+        <li>
+          <span class="when ph">Date</span>
+          <span class="what"><b>microDAC rev 3.2 boards ordered</b><span>Bring-up starts when they arrive: power rails first, then the first USB Audio enumeration.</span></span>
+          <a href="projects/microdac.html">Read →</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="band" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <span class="kicker">Contact</span>
+          <h2>Questions, ideas or a board to compare notes on?</h2>
+          <!-- PLACEHOLDER: add your contact email / socials -->
+          <p class="mute">Open an issue on any project's GitHub, or write to <span class="ph">your-email@example.com</span>.</p>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="https://github.com/Micr0wave3">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 paranoia audio · open hardware</span>
+    <nav aria-label="Projects">
+      <a href="projects/microdac.html">microDAC</a>
+      <a href="projects/parasustain.html">paraSustain</a>
+      <a href="projects/pararoom.html">paraRoom</a>
+      <a href="https://github.com/Micr0wave3">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>

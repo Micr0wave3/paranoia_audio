@@ -1,0 +1,44 @@
+# paranoia audio
+
+The showcase website for paranoia audio's open-source audio hardware. It's a plain static site
+(HTML, CSS and a little JavaScript, no build step).
+
+| Project | Repository |
+|---|---|
+| microDAC Zver Edition: MagSafe-sized USB-C DAC | [Micr0wave3/microDAC_Zver_Edition](https://github.com/Micr0wave3/microDAC_Zver_Edition) |
+| paraSustain: guitar sustainer | [Micr0wave3/paraSustain](https://github.com/Micr0wave3/paraSustain) |
+| paraRoom: room-correction box | [Micr0wave3/paraRoom](https://github.com/Micr0wave3/paraRoom) |
+
+## Layout
+
+| Path | What |
+|---|---|
+| `index.html` | Main page: hero, project carousel, about, lab log, contact |
+| `projects/*.html` | One page per project |
+| `css/style.css` | All styles |
+| `js/site.js` | Carousel, hero animation, gallery lightbox |
+| `assets/logo.svg` | **Placeholder logo.** Replace this file to change the logo everywhere |
+| `assets/img/<project>/` | Renders copied from each project's repo, resized to WebP |
+
+Placeholder text is marked with `<!-- PLACEHOLDER -->` comments in the HTML, and with a dashed
+underline (`class="ph"`) where it shows on the page.
+
+## Run it locally
+
+```sh
+python -m http.server 8123
+```
+
+Then open http://localhost:8123.
+
+## Add a project
+
+1. Put its renders in `assets/img/<name>/`.
+2. Copy one of the pages in `projects/` and change the text, images and accent colour
+   (`--pa` on `<body>`).
+3. In `index.html`, add a `<article class="slide">` to the carousel and a button to the picker
+   above it, in the same position.
+
+## Publish with GitHub Pages
+
+In the repository's **Settings → Pages**, set the source to the `main` branch, root folder.

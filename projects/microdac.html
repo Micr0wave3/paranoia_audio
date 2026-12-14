@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>microDAC Zver Edition · paranoia audio</title>
+<meta name="description" content="microDAC Zver Edition: a MagSafe-sized hi-fi USB-C DAC and headphone amp with an XMOS XU316 and a Cirrus Logic CS43131. Open hardware and firmware.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body style="--pa:#19e3ef">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""><span>paranoia<b>.</b>audio</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../index.html#projects">← All projects</a>
+      <a href="#features">Features</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#specs">Specs</a>
+      <a href="#status">Status</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="p-hero">
+    <div class="wrap">
+      <div>
+        <span class="status">Rev 3.2 ordered · bring-up next</span>
+        <span class="kicker">01 · Portable DAC + headphone amp</span>
+        <h1>microDAC<small>Zver Edition</small></h1>
+        <p class="tag">A hi-fi USB-C DAC the size of a MagSafe wallet.</p>
+        <p>A bus-powered headphone DAC for IEMs, earbuds and headsets. It clips to the back of the phone, plays bit-exact up to 32-bit / 384 kHz and DSD, and lets the phone charge while you listen. The hardware (KiCad) and firmware (XMOS) are open, made to be ordered from JLCPCB and LCSC and soldered by hand.</p>
+        <div class="btns">
+          <a class="btn primary" href="https://github.com/Micr0wave3/microDAC_Zver_Edition">View on GitHub ↗</a>
+          <a class="btn" href="https://github.com/Micr0wave3/microDAC_Zver_Edition/blob/main/magsafe_hifi_dac/README.md">Full design doc ↗</a>
+        </div>
+      </div>
+      <div class="frame"><img src="../assets/img/microdac/board-iso.webp" alt="microDAC rev 3.2 board, black solder mask with white silkscreen, 3D render"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stats">
+      <div><b>32 / 384</b><span>bit-exact PCM up to 32-bit, 384 kHz, plus DSD over DoP</span></div>
+      <div><b>130 dB</b><span>dynamic range from the CS43131 DAC and amp</span></div>
+      <div><b>64 × 95</b><span>millimetres: the footprint of a MagSafe wallet</span></div>
+      <div><b>≈ 47 CHF</b><span>in parts for one board (≈ 62 CHF with the PCB)</span></div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head"><div><span class="kicker">Signal path</span><h2>From your phone to your ears.</h2></div></div>
+<pre class="chain">iPhone ──USB-C──▶ <span class="hl">XMOS XU316</span> ──I²S──▶ <span class="hl">CS43131 DAC + amp</span> ──▶ 3.5 mm TRRS
+   ▲                  ▲  │ I²C              ▲
+   │                  │  ├─▶ status LEDs     └── TLV320ADC3120 ◀── headset mic + remote
+   │ 5 V              │  └─▶ spectrum display
+   └── TPS25751 ◀── 5 V charger (optional)</pre>
+    </div>
+  </section>
+
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="section-head"><div><span class="kicker">Features</span><h2>A lot of DAC in a small board.</h2></div></div>
+      <div class="grid-3">
+        <div class="card"><span class="ico">USB</span><h3>Asynchronous USB Audio</h3><p>An XMOS XU316 runs USB Audio Class 2.0 in async mode, so the DAC runs from its own clocks and USB jitter never reaches it. No drivers on iOS, Android, macOS, Linux or Windows 10+.</p></div>
+        <div class="card"><span class="ico">DAC</span><h3>CS43131 with built-in amp</h3><p>A 32-bit Cirrus Logic DAC with a ground-centred headphone amp and no output capacitors, fed by two audio oscillators, one per sample-rate family.</p></div>
+        <div class="card"><span class="ico">POWER</span><h3>Quiet supplies</h3><p>Three TI TPS7A20 low-noise LDOs feed the analog rails. The buck converters only feed the digital side.</p></div>
+        <div class="card"><span class="ico">CHARGE</span><h3>Charge-through</h3><p>A second USB-C port takes a 5 V charger and passes power on to the phone, while the phone stays the USB host.</p></div>
+        <div class="card"><span class="ico">HEADSET</span><h3>Calls and remote keys</h3><p>The 4-pole jack sends the headset mic to the phone and turns the remote's buttons into media keys. Unplug and the music pauses.</p></div>
+        <div class="card"><span class="ico">UI</span><h3>Keys, light and a spectrum</h3><p>Five sealed media keys you can press through a pocket, an RGB status light and an 80-LED, 10-band spectrum display.</p></div>
+        <div class="card"><span class="ico">RAIN</span><h3>Built for rain</h3><p>IPX8 USB-C sockets and IP67 keys, with a CNC aluminium case and TPU keys designed around the board.</p></div>
+        <div class="card"><span class="ico">DSP</span><h3>DSP on the chip</h3><p>EQ presets and AutoEQ import, crossfeed, loudness, convolution, hearing-safety limiters and DSD-to-PCM. With all of it off, the path stays bit-exact.</p></div>
+        <div class="card"><span class="ico">CONTROL</span><h3>Control from anywhere</h3><p>Change settings from a WebUSB page in Chrome, a Python console, or a native iPhone app.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="gallery">
+    <div class="wrap">
+      <div class="section-head"><div><span class="kicker">Gallery</span><h2>Board and case.</h2></div><p class="small">Renders from KiCad and the case generator. Click to enlarge.</p></div>
+      <div class="gallery" data-gallery>
+        <button type="button"><img src="../assets/img/microdac/board-iso.webp" alt="Rev 3.2 board, angled view" loading="lazy"><span>Rev 3.2 board</span></button>
+        <button type="button"><img src="../assets/img/microdac/board-top.webp" alt="Rev 3.2 board, top side" loading="lazy"><span>Top side</span></button>
+        <button type="button"><img src="../assets/img/microdac/board-bottom.webp" alt="Rev 3.2 board, bottom side with silkscreen art" loading="lazy"><span>Bottom, silkscreen art</span></button>
+        <button type="button"><img src="../assets/img/microdac/case-iso.webp" alt="Sealed aluminium case, closed" loading="lazy"><span>Sealed aluminium case</span></button>
+        <button type="button"><img src="../assets/img/microdac/case-exploded.webp" alt="Case, exploded view" loading="lazy"><span>Case, exploded</span></button>
+        <button type="button"><img src="../assets/img/microdac/case-xray.webp" alt="Case, x-ray view showing the board inside" loading="lazy"><span>Case, x-ray</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="specs">
+    <div class="wrap about">
+      <div><span class="kicker">Specs</span><h2>On paper.</h2><p class="small" style="margin-top:14px">Design values. Measurements come after bring-up.</p></div>
+      <table class="specs">
+        <tr><th>USB / processor</th><td>XMOS XU316, USB Audio Class 2.0, asynchronous</td></tr>
+        <tr><th>DAC + amp</th><td>Cirrus Logic CS43131, ground-centred headphone output</td></tr>
+        <tr><th>Formats</th><td>PCM up to 32-bit / 384 kHz, DSD over DoP</td></tr>
+        <tr><th>Output</th><td>3.5 mm 4-pole (CTIA) with mic and remote</td></tr>
+        <tr><th>Power</th><td>USB bus-powered; optional 5 V charge-through to the phone</td></tr>
+        <tr><th>Controls</th><td>5 sealed keys, RGB light, 80-LED spectrum display</td></tr>
+        <tr><th>Board</th><td>Rev 3.2, 4 layers, 64 × 95 mm, ENIG, black mask</td></tr>
+        <tr><th>Firmware</th><td>3.5 (XMOS lib_xua), 352 host tests passing</td></tr>
+        <tr><th>License</th><td>MIT (one modified XMOS library keeps its own licence)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" id="status">
+    <div class="wrap">
+      <div class="section-head"><div><span class="kicker">Status</span><h2>Where it stands.</h2></div></div>
+      <p class="lede" style="margin-bottom:28px">The board passes KiCad's design and electrical checks and rev 3.2 has been ordered. The firmware's C parts pass their host tests, but it hasn't been compiled for or run on the XU316 yet.</p>
+      <div class="grid-3">
+        <div class="card"><h3>Done</h3><ul class="checklist">
+          <li class="done">Rev 3.2 board, DRC/ERC clean, JLCPCB files</li>
+          <li class="done">Silkscreen art on both sides</li>
+          <li class="done">Sealed aluminium case design</li>
+          <li class="done">Firmware 3.5 with DSP chain and DSD-to-PCM</li>
+          <li class="done">WebUSB page, Python console, iPhone app</li>
+          <li class="done">Rev 3.2 board ordered</li>
+        </ul></div>
+        <div class="card"><h3>Next: bring-up</h3><ul class="checklist">
+          <li>First firmware build with the XMOS tools</li>
+          <li>Assemble the first board, check power rails</li>
+          <li>Enumerate as USB Audio on every OS</li>
+          <li>Verify bit-exact playback at every rate</li>
+          <li>Display, keys, mic and charge-through</li>
+        </ul></div>
+        <div class="card"><h3>Then: measure</h3><ul class="checklist">
+          <li>THD+N, noise floor, dynamic range</li>
+          <li>Output power into 16 / 32 / 300 Ω</li>
+          <li>DSP load with every feature on</li>
+          <li>Case fit check with the rev 3.2 board</li>
+          <li>Rev 3.3 with the bring-up fixes</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap pager">
+      <a href="pararoom.html" style="--c:#f5d90a"><small>← Previous</small><b>paraRoom</b></a>
+      <a href="parasustain.html" style="--c:#6ee07b"><small>Next →</small><b>paraSustain</b></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 paranoia audio · open hardware</span>
+    <nav aria-label="Projects">
+      <a href="microdac.html">microDAC</a>
+      <a href="parasustain.html">paraSustain</a>
+      <a href="pararoom.html">paraRoom</a>
+      <a href="https://github.com/Micr0wave3">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
