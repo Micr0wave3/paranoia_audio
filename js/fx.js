@@ -11,6 +11,14 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   if (RM) html.classList.add("fx-rm");
 
+  // palette, shared with chroma.js through window.PA
+  const PAL = { lime: "#c4ff3a", cyan: "#34e7ff", violet: "#8a5cff", mag: "#ff3dd8", orange: "#ff6a2b" };
+  const ACC = { microdac: PAL.lime, parasustain: PAL.orange, pararoom: PAL.cyan, about: PAL.violet, index: PAL.mag };
+  const accFor = (path) => {
+    const m = /([a-z]+)\.html$/.exec(path.toLowerCase());
+    return ACC[m ? m[1] : "index"] || PAL.mag;
+  };
+
   /* =========================================================
      SOUND: a small generative synth, opt-in only.
      Everything visual reads spectrum(), which falls back to a
@@ -55,7 +63,7 @@
       const scale = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24];
       let step = 0;
       const tick = () => {
-        if (!snd.on) return;
+        if (!snd.on || snd.seq) return;   // the step sequencer takes over the notes
         const t = ctx.currentTime + 0.05;
         if (Math.random() < (step % 4 === 0 ? 0.85 : 0.45)) {
           const n = scale[Math.floor(Math.random() * scale.length)];
@@ -204,6 +212,7 @@
     e.preventDefault();
     uiBlip(660);
     const w = el("div", "wipe", document.body);
+    w.style.background = accFor(url.pathname);
     w.textContent = ((a.textContent || "").replace(/[←→]/g, "").trim() || (a.querySelector("img") || {}).alt || "").slice(0, 28) || "…";
     requestAnimationFrame(() => { w.classList.add("anim", "cover"); });
     setTimeout(() => { location.href = a.href; }, 520);
@@ -230,7 +239,8 @@
       peaks[c] = Math.max(peaks[c] - 0.06, lit);
       for (let r = 0; r < 8; r++) {
         const on = r < lit, pk = r === Math.round(peaks[c]) - 1;
-        mctx.fillStyle = on || pk ? "#fff" : "#1f1f1f";
+        const hot = r >= 7 ? "#ff3b3b" : r >= 5 ? "#ffb02e" : PAL.lime;   // VU colours
+        mctx.fillStyle = on || pk ? hot : "#1a1a1a";
         mctx.fillRect(c * (cw + gx), H - (r + 1) * (ch + gy) + gy, cw, ch);
       }
     }
@@ -287,7 +297,7 @@
       b.addEventListener("pointerleave", () => (b.style.transform = ""));
     });
   }
-  document.addEventListener("click", (e) => { if (e.target.closest("button")) uiBlip(990); });
+  document.addEventListener("click", (e) => { if (e.target.closest("button") && !e.target.closest(".seq")) uiBlip(990); });
 
   /* =========================================================
      LOGO BUILD + GLITCH
@@ -298,7 +308,9 @@
     const hit = blks.sort(() => Math.random() - 0.5).slice(0, 2 + ((Math.random() * 3) | 0));
     let k = 0;
     const jump = () => {
-      hit.forEach((b) => (b.style.translate = k < 3 ? `${(Math.random() - 0.5) * 60}px ${(Math.random() - 0.5) * 16}px` : ""));
+      const live = k < 3, s = 4 + Math.random() * 8;
+      hit.forEach((b) => (b.style.translate = live ? `${(Math.random() - 0.5) * 60}px ${(Math.random() - 0.5) * 16}px` : ""));
+      svg.style.filter = live ? `drop-shadow(${s}px 0 0 ${PAL.mag}) drop-shadow(${-s}px 0 0 ${PAL.cyan})` : "";
       if (k++ < 3) setTimeout(jump, 55);
     };
     jump();
@@ -315,13 +327,15 @@
   const hero = $(".fx-hero");
   function ridge(cv) {
     const ctx = cv.getContext("2d");
-    let W = 0, H = 0, dpr = 1, L = 46, P = 110, visible = true;
+    let W = 0, H = 0, dpr = 1, L = 46, P = 110, visible = true, grad = "#fff";
     const ph = [];
     const size = () => {
       dpr = Math.min(devicePixelRatio || 1, 2);
       W = cv.clientWidth; H = cv.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       L = W < 700 ? 30 : 46; P = W < 700 ? 70 : 110;
+      grad = ctx.createLinearGradient(0, 0, W, 0);
+      [PAL.lime, PAL.cyan, PAL.violet, PAL.mag, PAL.orange].forEach((c, i) => grad.addColorStop(i / 4, c));
       ph.length = 0; for (let l = 0; l < L; l++) ph.push([Math.random() * 9, Math.random() * 9, Math.random() * 9]);
     };
     const m = { x: -9999, y: -9999, s: 0 };
@@ -332,7 +346,7 @@
       const top = H * (W < 700 ? 0.64 : 0.36), bot = H * 1.02, sp = (bot - top) / L;
       const cx = W < 700 ? 0.5 : 0.66, spread = W < 700 ? 0.2 : 0.14;
       const spec = spectrum(P);
-      const loud = snd.on ? 1.9 : 1;
+      const loud = (snd.on ? 1.9 : 1) * (html.classList.contains("rave") ? 1.8 : 1);
       for (let l = 0; l < L; l++) {
         const y0 = top + l * sp, p = ph[l];
         ctx.beginPath();
@@ -351,9 +365,13 @@
         }
         ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
         ctx.fillStyle = "#000"; ctx.fill();
-        ctx.strokeStyle = `rgba(255,255,255,${0.22 + 0.78 * (l / L)})`;
+        // back lines take the brand gradient, front lines fade to white
+        const k = l / L;
+        ctx.globalAlpha = 0.25 + 0.75 * k;
+        ctx.strokeStyle = k > 0.82 ? "#fff" : grad;
         ctx.lineWidth = 1.4;
         ctx.stroke();
+        ctx.globalAlpha = 1;
       }
     };
     size();
@@ -515,15 +533,28 @@
     const cv = el("canvas", "", ph); cv.width = 80; cv.height = 100;
     const tag = el("span", "nosig", ph); tag.textContent = "No signal";
     const ctx = cv.getContext("2d"), img = ctx.createImageData(80, 100);
+    // TV colour bars, with bursts of static every few seconds
+    const BARS = ["#c0c0c0", "#c0c000", "#00c0c0", "#00c000", "#c000c0", "#c00000", "#0000c0"];
+    const BOT = ["#0000c0", "#131313", "#c000c0", "#131313", "#00c0c0", "#131313", "#c0c0c0"];
+    const bars = () => {
+      const w = 80 / 7;
+      BARS.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(Math.floor(i * w), 0, Math.ceil(w), 67); });
+      BOT.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(Math.floor(i * w), 67, Math.ceil(w), 8); });
+      ["#00214c", "#fff", "#32006a", "#131313", "#090909", "#131313", "#1d1d1d"].forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(Math.floor(i * w), 75, Math.ceil(w), 25); });
+    };
+    const noise = () => {
+      for (let i = 0; i < img.data.length; i += 4) { const v = Math.random() * 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
+      ctx.putImageData(img, 0, 0);
+    };
     let last = 0;
     const loop = (now) => {
       if (now - last > 70) {
         last = now;
-        for (let i = 0; i < img.data.length; i += 4) { const v = Math.random() * 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
-        ctx.putImageData(img, 0, 0);
+        (now % 4200) < 650 ? noise() : bars();
       }
       if (!RM) requestAnimationFrame(loop);
     };
+    if (RM) bars();
     requestAnimationFrame(loop);
   }
 
@@ -538,6 +569,9 @@
     if (heroImg && !RM) heroImg.style.translate = `0 ${scrollY * 0.12}px`;
     requestAnimationFrame(tickers);
   };
+
+  // for chroma.js (colour layer, sequencer, scope)
+  window.PA = { snd, startSound, stopSound, toggleSound, spectrum, scramble, mouse, RM, FINE, PAL, accFor };
 
   /* =========================================================
      GO
