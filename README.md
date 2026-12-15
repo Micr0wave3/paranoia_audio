@@ -53,9 +53,9 @@ page.
 
 In the repository's **Settings → Pages**, set the source to the `main` branch, root folder.
 
-## Experimental branch
+## Effects layer
 
-The `experimental` branch adds an effects layer on top of the plain site, in `css/fx.css` and `js/fx.js`:
+An effects layer sits on top of the plain site, in `css/fx.css` and `js/fx.js` (first built on the `experimental` branch):
 a boot screen on the first visit, an animated logo, a ridgeline field that reacts to the mouse, opt-in generated sound with an LED spectrum meter,
 a custom cursor, scroll reveals, text scramble, marquees, counters, a carousel autoplay and page wipes.
 It respects `prefers-reduced-motion`, and the plain site still works without JavaScript.
