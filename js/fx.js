@@ -334,8 +334,7 @@
       W = cv.clientWidth; H = cv.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       L = W < 700 ? 30 : 46; P = W < 700 ? 70 : 110;
-      grad = ctx.createLinearGradient(0, 0, W, 0);
-      [PAL.lime, PAL.cyan, PAL.violet, PAL.mag, PAL.orange].forEach((c, i) => grad.addColorStop(i / 4, c));
+      grad = accFor(location.pathname);   // one accent colour, not a rainbow
       ph.length = 0; for (let l = 0; l < L; l++) ph.push([Math.random() * 9, Math.random() * 9, Math.random() * 9]);
     };
     const m = { x: -9999, y: -9999, s: 0 };
@@ -365,7 +364,7 @@
         }
         ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
         ctx.fillStyle = "#000"; ctx.fill();
-        // back lines take the brand gradient, front lines fade to white
+        // back lines take the page's accent colour, front lines are white
         const k = l / L;
         ctx.globalAlpha = 0.25 + 0.75 * k;
         ctx.strokeStyle = k > 0.82 ? "#fff" : grad;

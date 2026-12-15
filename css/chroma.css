@@ -16,9 +16,9 @@ html.fx input[type="range"] { accent-color: var(--acc); }
 html.fx :focus-visible { outline-color: var(--acc); }
 
 /* ---------- chrome ---------- */
-.progress { background: var(--grad); height: 3px; }
-.boot-bar i { background: var(--grad); }
-.boot-log b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.progress { background: var(--acc); height: 3px; box-shadow: 0 0 12px var(--acc); }
+.boot-bar i { background: var(--acc); }
+.boot-log b { color: var(--acc); }
 .meter.on { color: var(--lime); }
 .cur { background: var(--acc); mix-blend-mode: normal; box-shadow: 0 0 12px var(--acc); }
 .cur-ring { border-color: var(--acc); mix-blend-mode: normal; }
@@ -36,7 +36,7 @@ html.fx .btn.line[aria-pressed="true"] { background: var(--acc); border-color: v
 /* ---------- section titles: accent tab + colour sweep on reveal ---------- */
 html.fx .bar { box-shadow: inset 10px 0 0 var(--acc); padding-left: 26px; }
 html.fx .bar::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--grad); mix-blend-mode: multiply;
+  content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--acc); mix-blend-mode: multiply;
   clip-path: inset(0 100% 0 0);
 }
 html.fx .bar.in::after { animation: chroma-sweep 1.5s var(--ease) .15s both; }
@@ -49,22 +49,18 @@ html.fx .bar.in::after { animation: chroma-sweep 1.5s var(--ease) .15s both; }
 .fx-hero .aurora.on { opacity: 1; }
 .fx-hero .ridge { z-index: 0; }
 .fx-hero .say {
-  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
-  text-shadow: none; filter: drop-shadow(0 0 14px rgba(0,0,0,.9));
+  color: var(--acc);
 }
-html.fx .fx-hero .wrap .say { text-shadow: none; }   /* a shadow would paint over the gradient text */
 .hud b { color: var(--lime); }
 .hud em { font-style: normal; color: var(--mag); }
 .scroll-hint i { background: linear-gradient(var(--acc) 50%, transparent 50%); background-size: 2px 84px; }
 
 /* ---------- marquee ---------- */
-.mq-a { background: var(--grad-loop); background-size: 200% 100%; animation: chroma-pan 9s linear infinite; }
+.mq-a { background: var(--acc); }
 @keyframes chroma-pan { from { background-position: 0 0; } to { background-position: 200% 0; } }
 .mq-b { border-color: var(--acc); }
 .mq-b span { -webkit-text-stroke-color: var(--acc); }
-.mq-b i { background: var(--mag); }
-.mq-b span:nth-of-type(3n+2) { -webkit-text-stroke-color: var(--cyan); }
-.mq-b span:nth-of-type(3n) { -webkit-text-stroke-color: var(--lime); }
+.mq-b i { background: var(--acc); }
 
 /* ---------- counters ---------- */
 .nums div:nth-child(1)::after { background: var(--lime); }
@@ -93,7 +89,7 @@ html.fx .facts dt { color: var(--acc); }
     conic-gradient(from 200deg at var(--gx, 50%) var(--gy, 50%), var(--lime), var(--cyan), var(--violet), var(--mag), var(--orange), var(--lime));
   mix-blend-mode: color-dodge;
 }
-.foil:hover::before { opacity: .38; }
+.foil:hover::before { opacity: .22; }
 
 /* ---------- project pages ---------- */
 html.fx .p-head h1 {
@@ -160,11 +156,10 @@ html.fx .cv li:hover { box-shadow: inset 4px 0 0 var(--acc); }
 @keyframes chroma-hue { to { filter: hue-rotate(360deg) saturate(1.6); } }
 html.rave main, html.rave .giant, html.rave .top { animation: chroma-hue 2.6s linear infinite; }
 html.rave body::after { opacity: .16; }
-html.rave .mq-a { animation-duration: 2s; }
 html.fx-rm.rave main, html.fx-rm.rave .giant, html.fx-rm.rave .top { animation: none; filter: hue-rotate(150deg) saturate(1.5); }
 .toast {
   position: fixed; left: 50%; bottom: 26px; z-index: 9700; transform: translate(-50%, calc(100% + 60px));
-  background: var(--grad); color: #000; padding: 14px 20px; font: 700 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  background: var(--acc); color: #000; padding: 14px 20px; font: 700 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
   transition: transform .5s var(--ease); white-space: nowrap; pointer-events: none;
 }
 .toast.show { transform: translate(-50%, 0); }

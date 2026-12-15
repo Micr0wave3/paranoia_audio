@@ -111,7 +111,7 @@
     let hue = 0, lx = -1, ly = -1;
     const add = (x, y, vx, vy, s, life) => {
       if (sparks.list.length > 320) sparks.list.shift();
-      sparks.list.push({ x, y, vx, vy, s, a: 1, d: life, c: PALS[(hue++ >> 2) % PALS.length] });
+      sparks.list.push({ x, y, vx, vy, s, a: 1, d: life, c: (hue++ % 3) ? acc : "#fff" });   // accent colour with a few white sparks
       if (!sparks.run) { sparks.run = true; requestAnimationFrame(loop); }
     };
     sparks.burst = (x, y, n = 26, power = 6) => {
