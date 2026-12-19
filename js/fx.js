@@ -453,6 +453,7 @@
     const place = () => {
       const i = cur(), b = btns[i];
       ind.style.left = b.offsetLeft + "px"; ind.style.width = b.offsetWidth + "px";
+      ind.style.top = b.offsetTop + "px"; ind.style.height = b.offsetHeight + "px";   // tabs can wrap onto rows
       if (i !== last) {
         last = i; t0 = performance.now();
         scramble($("h3", slides[i]), 650);
