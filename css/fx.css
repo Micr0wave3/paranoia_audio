@@ -185,7 +185,7 @@ html.fx-ready .tabs button[aria-selected="true"] { background: transparent; colo
 .glare:hover::after { opacity: 1; }
 
 /* project page hero parallax */
-.p-head .frame { overflow: hidden; }
+.p-head .frame, .gallery .frame { overflow: hidden; }   /* keep the zoomed-in reveal inside the frame */
 
 /* ---------- footer giant logo ---------- */
 .giant { padding: clamp(40px, 8vw, 100px) 24px clamp(24px, 4vw, 48px); max-width: 1120px; margin: 0 auto; }
