@@ -19,13 +19,28 @@
     return ACC[m ? m[1] : "index"] || PAL.mag;
   };
 
+  // Lite mode: fewer lines, lower resolution, lower frame rate. Switched on when the
+  // first seconds run slowly (see watchFrames), and remembered for the rest of the visit.
+  let LITE = false;
+  try { LITE = sessionStorage.getItem("pa-lite") === "1"; } catch {}
+  if (LITE) html.classList.add("fx-lite");
+  const liteHooks = [];
+  function goLite() {
+    if (LITE) return;
+    LITE = true;
+    html.classList.add("fx-lite");
+    try { sessionStorage.setItem("pa-lite", "1"); } catch {}
+    liteHooks.forEach((f) => f());
+  }
+  // frame budget for the canvas animations: 30 fps is plenty for slow-moving lines
+  const frameGap = () => 1000 / (LITE ? 20 : 30) - 3;
+
   /* =========================================================
      SOUND: a small generative synth, opt-in only.
      Everything visual reads spectrum(), which falls back to a
      fake, smoothly wandering spectrum when sound is off.
      ========================================================= */
   const snd = { on: false, ctx: null, master: null, analyser: null, data: null, filt: null, timer: 0, blip: null };
-  const fake = { v: new Float32Array(128), t: 0 };
 
   function startSound() {
     if (!snd.ctx) {
@@ -110,7 +125,7 @@
       return out;
     }
     // fake: smooth wandering values with a tilt toward the lows
-    const t = (fake.t += 0.016);
+    const t = performance.now() * 0.0019;   // time-based, so it moves the same at any frame rate
     for (let i = 0; i < n; i++) {
       const u = i / n;
       const v = 0.42 + 0.22 * Math.sin(t * 1.7 + i * 0.9) + 0.16 * Math.sin(t * 3.1 - i * 0.43) + 0.12 * Math.sin(t * 0.6 + i * 2.3);
@@ -231,12 +246,12 @@
   meterBtn.addEventListener("click", toggleSound);
   const mctx = $("canvas", meterBtn).getContext("2d");
   const peaks = new Float32Array(10);
-  function drawMeter() {
+  function drawMeter(dt = 16.7) {
     const s = spectrum(10), W = 118, H = 62, cw = 10, ch = 6, gx = 2, gy = 2;
     mctx.clearRect(0, 0, W, H);
     for (let c = 0; c < 10; c++) {
       const lit = Math.round(s[c] * 8);
-      peaks[c] = Math.max(peaks[c] - 0.06, lit);
+      peaks[c] = Math.max(peaks[c] - 0.0036 * dt, lit);   // peak hold falls at the same speed at any frame rate
       for (let r = 0; r < 8; r++) {
         const on = r < lit, pk = r === Math.round(peaks[c]) - 1;
         const hot = r >= 7 ? "#ff3b3b" : r >= 5 ? "#ffb02e" : PAL.lime;   // VU colours
@@ -269,14 +284,18 @@
     html.classList.add("fx-cursor");
     const dot = el("div", "cur", document.body), ring = el("div", "cur-ring", document.body);
     const label = el("span", "", ring);
-    let rx = mouse.x, ry = mouse.y;
+    let rx = mouse.x, ry = mouse.y, moving = false;
+    // runs only while the ring is still catching up with the mouse, then sleeps
     const loop = () => {
       rx = lerp(rx, mouse.x, 0.18); ry = lerp(ry, mouse.y, 0.18);
       dot.style.transform = `translate(${mouse.x}px, ${mouse.y}px)`;
       ring.style.transform = `translate(${rx}px, ${ry}px)`;
-      requestAnimationFrame(loop);
+      if (Math.abs(rx - mouse.x) + Math.abs(ry - mouse.y) > 0.3) requestAnimationFrame(loop);
+      else moving = false;
     };
-    loop();
+    const wake = () => { if (!moving) { moving = true; requestAnimationFrame(loop); } };
+    addEventListener("pointermove", wake, { passive: true });
+    wake();
     document.addEventListener("mouseover", (e) => {
       const t = e.target.closest("[data-cursor], a, button, .tabs button");
       const lab = t && t.closest("[data-cursor]") ? t.closest("[data-cursor]").dataset.cursor : "";
@@ -327,48 +346,63 @@
   const hero = $(".fx-hero");
   function ridge(cv) {
     const ctx = cv.getContext("2d");
-    let W = 0, H = 0, dpr = 1, L = 46, P = 110, visible = true, grad = "#fff";
+    let W = 0, H = 0, dpr = 1, L = 46, P = 110, visible = true, last = 0, grad = "#fff";
+    let env = new Float32Array(0);
     const ph = [];
     const size = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2);
+      dpr = Math.min(devicePixelRatio || 1, LITE ? 1 : 1.5);   // thin lines don't need full retina resolution
       W = cv.clientWidth; H = cv.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      L = W < 700 ? 30 : 46; P = W < 700 ? 70 : 110;
+      const small = W < 700;
+      L = small ? 30 : LITE ? 32 : 46; P = small ? 70 : LITE ? 80 : 110;
+      // the bell-shaped envelope only depends on x, so work it out once
+      const cx = small ? 0.5 : 0.66, spread = small ? 0.2 : 0.14;
+      env = new Float32Array(P + 1);
+      for (let i = 0; i <= P; i++) env[i] = Math.exp(-((i / P - cx) ** 2) / (2 * spread * spread));
       grad = accFor(location.pathname);   // one accent colour, not a rainbow
       ph.length = 0; for (let l = 0; l < L; l++) ph.push([Math.random() * 9, Math.random() * 9, Math.random() * 9]);
     };
+    liteHooks.push(size);
     const m = { x: -9999, y: -9999, s: 0 };
     hero.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); m.x = e.clientX - r.left; m.y = e.clientY - r.top; });
     hero.addEventListener("pointerleave", () => { m.x = m.y = -9999; });
     const draw = (t) => {
       ctx.clearRect(0, 0, W, H);
       const top = H * (W < 700 ? 0.64 : 0.36), bot = H * 1.02, sp = (bot - top) / L;
-      const cx = W < 700 ? 0.5 : 0.66, spread = W < 700 ? 0.2 : 0.14;
-      const spec = spectrum(P);
+      const spec = snd.on ? spectrum(P + 1) : null;
       const loud = (snd.on ? 1.9 : 1) * (html.classList.contains("rave") ? 1.8 : 1);
+      ctx.fillStyle = "#000";
+      ctx.lineWidth = 1.4;
       for (let l = 0; l < L; l++) {
         const y0 = top + l * sp, p = ph[l];
+        const near = Math.abs(y0 - m.y) < 420;   // the mouse bump is invisible further away than this
+        const sw = 0.6 + 0.4 * Math.sin(l * 0.7 + t);
         ctx.beginPath();
         for (let i = 0; i <= P; i++) {
-          const u = i / P, x = u * W;
-          const env = Math.exp(-((u - cx) ** 2) / (2 * spread * spread));
-          let n = Math.sin(u * 23 + p[0] + t * 0.9) * 0.5 + Math.sin(u * 51 + p[1] - t * 1.4) * 0.3 + Math.sin(u * 9 + p[2] + t * 0.35) * 0.2;
-          n = ((n + 1) / 2) ** 2.2;
-          let amp = sp * 7.5 * env * n * loud;
-          if (snd.on) amp += sp * 10 * env * spec[i] * (0.6 + 0.4 * Math.sin(l * 0.7 + t));
-          const dx = x - m.x, dy = y0 - m.y;
-          const mb = Math.exp(-(dx * dx) / (2 * 70 * 70) - (dy * dy) / (2 * 140 * 140));
-          amp += mb * sp * 9 * (0.6 + 0.4 * Math.sin(u * 60 - t * 6));
+          const u = i / P, x = u * W, e = env[i];
+          let amp = 0;
+          if (e > 0.004) {   // out at the flat edges the lines don't move, so skip the maths
+            let n = Math.sin(u * 23 + p[0] + t * 0.9) * 0.5 + Math.sin(u * 51 + p[1] - t * 1.4) * 0.3 + Math.sin(u * 9 + p[2] + t * 0.35) * 0.2;
+            n = ((n + 1) / 2) ** 2.2;
+            amp = sp * 7.5 * e * n * loud;
+            if (spec) amp += sp * 10 * e * spec[i] * sw;
+          }
+          if (near) {
+            const dx = x - m.x, dy = y0 - m.y;
+            const mb = Math.exp(-(dx * dx) / (2 * 70 * 70) - (dy * dy) / (2 * 140 * 140));
+            if (mb > 0.002) amp += mb * sp * 9 * (0.6 + 0.4 * Math.sin(u * 60 - t * 6));
+          }
           const y = y0 - amp;
           i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
         }
-        ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
-        ctx.fillStyle = "#000"; ctx.fill();
+        // Fill only down to this line's own baseline: everything behind it sits higher up,
+        // so that's enough to hide it, and it avoids repainting the whole hero 46 times a frame.
+        ctx.lineTo(W, y0 + 2); ctx.lineTo(0, y0 + 2); ctx.closePath();
+        ctx.fill();
         // back lines take the page's accent colour, front lines are white
         const k = l / L;
         ctx.globalAlpha = 0.25 + 0.75 * k;
         ctx.strokeStyle = k > 0.82 ? "#fff" : grad;
-        ctx.lineWidth = 1.4;
         ctx.stroke();
         ctx.globalAlpha = 1;
       }
@@ -377,7 +411,10 @@
     addEventListener("resize", () => { size(); if (RM) draw(0); });
     if (RM) { draw(0); return; }
     new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(cv);
-    const loop = (ms) => { if (visible) draw(ms / 1000); requestAnimationFrame(loop); };
+    const loop = (ms) => {
+      if (visible && !document.hidden && ms - last >= frameGap()) { last = ms; draw(ms / 1000); }
+      requestAnimationFrame(loop);
+    };
     requestAnimationFrame(loop);
   }
 
@@ -439,20 +476,31 @@
   function marquees() {
     const tracks = $$(".mq-track");
     tracks.forEach((t) => { const base = t.innerHTML; while (t.scrollWidth < innerWidth * 2.4) t.innerHTML += base; t.innerHTML += t.innerHTML; });
-    const st = tracks.map((t, i) => ({ t, x: 0, dir: i % 2 ? 1 : -1 }));
-    let lastY = scrollY, vel = 0;
-    const loop = () => {
+    if (RM || !tracks.length) return;
+    const st = tracks.map((t, i) => ({ t, x: 0, dir: i % 2 ? 1 : -1, half: 0 }));
+    // measure once (and on resize or font load) instead of every frame
+    const measure = () => st.forEach((s) => (s.half = s.t.scrollWidth / 2));
+    measure();
+    addEventListener("resize", measure);
+    if (document.fonts) document.fonts.ready.then(measure);
+    let lastY = scrollY, vel = 0, prev = 0, running = false, visible = false;
+    const loop = (now) => {
+      const k = prev ? Math.min((now - prev) / 16.7, 4) : 1;   // same speed on 60 Hz and 144 Hz screens
+      prev = now;
       const dy = scrollY - lastY; lastY = scrollY;
-      vel = lerp(vel, dy, 0.1);
+      vel = lerp(vel, dy / k, Math.min(0.1 * k, 1));
       st.forEach((s) => {
-        const half = s.t.scrollWidth / 2;
-        s.x += s.dir * (0.6 + Math.abs(vel) * 0.9) * (vel < -0.5 ? -1 : 1);
-        if (s.x <= -half) s.x += half; if (s.x > 0) s.x -= half;
+        s.x += k * s.dir * (0.6 + Math.abs(vel) * 0.9) * (vel < -0.5 ? -1 : 1);
+        if (s.x <= -s.half) s.x += s.half; if (s.x > 0) s.x -= s.half;
         s.t.style.transform = `translate3d(${s.x}px,0,0)`;
       });
-      requestAnimationFrame(loop);
+      if (visible) requestAnimationFrame(loop);
+      else { running = false; prev = 0; }   // asleep while scrolled out of view
     };
-    if (!RM) loop();
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !running) { running = true; lastY = scrollY; requestAnimationFrame(loop); }
+    }).observe(tracks[0].closest(".marquee") || tracks[0]);
   }
 
   /* =========================================================
@@ -466,13 +514,14 @@
     const ctrl = $(".car-ctrl", c), prog = el("div", "car-prog"), bar = el("i", "", prog);
     ctrl.insertBefore(prog, $("[data-next]", ctrl));
     const cur = () => Math.max(0, btns.findIndex((b) => b.getAttribute("aria-selected") === "true"));
-    let last = -1, t0 = performance.now(), paused = false, inView = false;
+    const DUR = 7000;
+    let last = -1, t0 = performance.now(), k = 0, paused = false, inView = false, running = false;
     const place = () => {
       const i = cur(), b = btns[i];
       ind.style.left = b.offsetLeft + "px"; ind.style.width = b.offsetWidth + "px";
       ind.style.top = b.offsetTop + "px"; ind.style.height = b.offsetHeight + "px";   // tabs can wrap onto rows
       if (i !== last) {
-        last = i; t0 = performance.now();
+        last = i; t0 = performance.now(); k = 0;
         scramble($("h3", slides[i]), 650);
       }
     };
@@ -480,17 +529,19 @@
     addEventListener("resize", place);
     place();
     c.addEventListener("pointerenter", () => (paused = true));
-    c.addEventListener("pointerleave", () => { paused = false; t0 = performance.now() - (parseFloat(bar.dataset.k || 0) * 7000); });
-    new IntersectionObserver(([e]) => (inView = e.isIntersecting), { threshold: 0.4 }).observe(c);
-    const DUR = 7000;
+    c.addEventListener("pointerleave", () => { paused = false; t0 = performance.now() - k * DUR; });
     const loop = (now) => {
-      if (paused || !inView || document.hidden) t0 = now - parseFloat(bar.dataset.k || 0) * DUR;
-      const k = clamp((now - t0) / DUR, 0, 1);
-      bar.dataset.k = k; bar.style.transform = `scaleX(${k})`;
-      if (k >= 1) { const i = cur(); (i === btns.length - 1 ? btns[0] : $("[data-next]", c)).click(); t0 = now; }
-      requestAnimationFrame(loop);
+      if (paused || document.hidden) t0 = now - k * DUR;
+      k = clamp((now - t0) / DUR, 0, 1);
+      bar.style.transform = `scaleX(${k})`;
+      if (k >= 1) { const i = cur(); (i === btns.length - 1 ? btns[0] : $("[data-next]", c)).click(); t0 = now; k = 0; }
+      if (inView) requestAnimationFrame(loop);
+      else running = false;   // asleep while scrolled out of view; progress is kept
     };
-    if (!RM) requestAnimationFrame(loop);
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (inView && !running && !RM) { running = true; t0 = performance.now() - k * DUR; requestAnimationFrame(loop); }
+    }, { threshold: 0.4 }).observe(c);
   }
 
   function tilt(sel, max = 8) {
@@ -546,9 +597,10 @@
       for (let i = 0; i < img.data.length; i += 4) { const v = Math.random() * 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
       ctx.putImageData(img, 0, 0);
     };
-    let last = 0;
+    let last = 0, visible = true;
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(cv);
     const loop = (now) => {
-      if (now - last > 70) {
+      if (visible && now - last > 70) {
         last = now;
         (now % 4200) < 650 ? noise() : bars();
       }
@@ -562,16 +614,46 @@
      MAIN LOOP: meter, scroll progress, parallax
      ========================================================= */
   const heroImg = $(".p-head .frame img");
-  const tickers = () => {
-    drawMeter();
-    const max = document.documentElement.scrollHeight - innerHeight;
-    prog.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    if (heroImg && !RM) heroImg.style.translate = `0 ${scrollY * 0.12}px`;
+  let meterLast = 0;
+  const tickers = (now) => {
+    const dt = now - meterLast;
+    if (dt >= frameGap()) { meterLast = now; drawMeter(Math.min(dt, 100)); }   // an LED meter looks the same at 30 fps
     requestAnimationFrame(tickers);
   };
+  // scroll bar and parallax only change when the page scrolls, so update them then, once per frame at most
+  let scrollQueued = false;
+  const onScroll = () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => {
+      scrollQueued = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      prog.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+      if (heroImg && !RM) heroImg.style.translate = `0 ${scrollY * 0.12}px`;
+    });
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+
+  /* =========================================================
+     SLOW-MACHINE CHECK: if the page can't hold ~40 fps for its
+     first couple of seconds, switch to lite mode
+     ========================================================= */
+  function watchFrames() {
+    if (RM || LITE) return;
+    let n = 0, sum = 0, prev = 0;
+    const f = (now) => {
+      if (document.hidden) prev = 0;               // background tabs are throttled; don't count them
+      else { if (prev) { sum += Math.min(now - prev, 100); n++; } prev = now; }
+      if (n < 120) return requestAnimationFrame(f);
+      if (sum / n > 25) goLite();
+    };
+    requestAnimationFrame(f);
+  }
 
   // for chroma.js (colour layer)
-  window.PA = { snd, startSound, stopSound, toggleSound, spectrum, scramble, mouse, RM, FINE, PAL, accFor };
+  window.PA = { snd, startSound, stopSound, toggleSound, spectrum, scramble, mouse, RM, FINE, PAL, accFor,
+    isLite: () => LITE, frameGap, onLite: (f) => liteHooks.push(f) };
 
   /* =========================================================
      GO
@@ -584,11 +666,13 @@
   noSignal();
   if (hero) ridge($(".ridge", hero));
   requestAnimationFrame(tickers);
+  onScroll();
   if (RM) $$(".nums b").forEach(count);
 
   ready.then(() => {
     const logo = $(".fx-hero .logo-svg");
     if (logo) setTimeout(() => armLogo(logo), 120);
+    setTimeout(watchFrames, 1500);   // after the intro animations, which would skew the reading
     if (hero) setTimeout(() => {
       hero.classList.add("on");
       scramble($(".say", hero), 1100);

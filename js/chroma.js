@@ -75,25 +75,26 @@
     const U = (n) => gl.getUniformLocation(pr, n);
     const u = { r: U("r"), t: U("t"), m: U("m"), lv: U("lv"), c1: U("c1"), c2: U("c2"), c3: U("c3") };
     gl.uniform3fv(u.c1, hex("#2a0f8f")); gl.uniform3fv(u.c2, hex(PAL.cyan)); gl.uniform3fv(u.c3, hex(PAL.mag));
-    const SCALE = 0.5;   // render at half resolution, the blur suits it
-    const size = () => { cv.width = Math.max(2, cv.clientWidth * SCALE | 0); cv.height = Math.max(2, cv.clientHeight * SCALE | 0); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(u.r, cv.width, cv.height); };
-    size(); addEventListener("resize", size);
-    let mx = 0.7, my = 0.6, lv = 0, visible = true;
+    // render at half resolution (a third in lite mode): the soft clouds hide it
+    const size = () => { const S = PA.isLite() ? 0.33 : 0.5; cv.width = Math.max(2, cv.clientWidth * S | 0); cv.height = Math.max(2, cv.clientHeight * S | 0); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(u.r, cv.width, cv.height); };
+    size(); addEventListener("resize", size); PA.onLite(size);
+    let mx = 0.7, my = 0.6, lv = 0, visible = true, last = 0;
     new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(cv);
     const draw = (ms) => {
       const r = cv.getBoundingClientRect();
       const tx = PA.mouse.active ? (PA.mouse.x - r.left) / r.width : 0.7, ty = PA.mouse.active ? 1 - (PA.mouse.y - r.top) / r.height : 0.6;
-      mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
+      mx += (tx - mx) * 0.08; my += (ty - my) * 0.08;   // per draw, at 30 fps
       let target = 0;
       if (snd.on) { const s = PA.spectrum(6); target = (s[0] + s[1] + s[2]) / 3; }
       if (html.classList.contains("rave")) target = Math.max(target, 0.8);
-      lv += (target - lv) * 0.08;
+      lv += (target - lv) * 0.16;
       gl.uniform1f(u.t, ms / 1000 * (html.classList.contains("rave") ? 4 : 1)); gl.uniform2f(u.m, mx, my); gl.uniform1f(u.lv, lv);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     requestAnimationFrame(() => cv.classList.add("on"));
     if (RM) { draw(9000); return; }
-    const loop = (ms) => { if (visible) draw(ms); requestAnimationFrame(loop); };
+    // 30 fps cap (20 in lite mode), like the ridgelines: the clouds drift slowly
+    const loop = (ms) => { if (visible && !document.hidden && ms - last >= PA.frameGap()) { last = ms; draw(ms); } requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
   }
   if (hero) aurora();
