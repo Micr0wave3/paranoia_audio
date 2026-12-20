@@ -65,6 +65,5 @@ It respects `prefers-reduced-motion`, and the plain site still works without Jav
 
 `css/chroma.css` and `js/chroma.js` add colour on top of the effects layer. Each page has an accent colour
 (microDAC lime, paraSustain orange, paraRoom cyan, About violet, home magenta), and on the home page it follows the carousel.
-It adds a WebGL aurora behind the hero, coloured cursor sparks, holographic foil on images, TV colour bars on the About photo,
-a playable 8 × 8 step sequencer with a live oscilloscope (the Signal lab), and a hidden paranoia mode:
+It adds a WebGL aurora behind the hero, coloured cursor sparks, holographic foil on images, TV colour bars on the About photo, and a hidden paranoia mode:
 type "paranoia" on any page, or tap the big footer logo five times.

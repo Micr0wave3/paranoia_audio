@@ -120,38 +120,6 @@ html.fx .cv li:hover { box-shadow: inset 4px 0 0 var(--acc); }
 }
 .foot a:hover { color: var(--acc); }
 
-/* ---------- signal lab: sequencer + oscilloscope ---------- */
-.lab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
-@media (max-width: 860px) { .lab-grid { grid-template-columns: 1fr; } }
-.seq {
-  display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; padding: 12px;
-  border: 3px solid #fff; background: #050505; aspect-ratio: 1; touch-action: none;
-}
-.seq button {
-  all: unset; box-sizing: border-box; display: block; background: #141414; border: 1px solid #232323; cursor: pointer;
-  transition: background .12s, box-shadow .25s, transform .14s var(--ease-back), border-color .2s;
-}
-.seq button:hover { border-color: var(--c); }
-.seq button.on { background: var(--c); border-color: var(--c); box-shadow: 0 0 16px -3px var(--c); }
-.seq button.col { border-color: #6a6a6a; background: #222; }
-.seq button.col.on { background: var(--c); filter: brightness(1.25) saturate(1.2); }
-.seq button.hit { background: #fff; transform: scale(.82); box-shadow: 0 0 30px 2px var(--c); }
-.seq button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.seq-ctrl { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px; }
-.seq-ctrl label { display: flex; align-items: center; gap: 10px; font: 700 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
-.seq-ctrl input { width: 120px; }
-.seq-ctrl output { color: #fff; min-width: 3ch; font-variant-numeric: tabular-nums; }
-.lab .note { color: var(--dim); max-width: 54ch; margin-top: 18px; font-size: 15px; }
-.scope-box {
-  position: relative; border: 3px solid #fff; aspect-ratio: 1; background-color: #000;
-  background-image: linear-gradient(#161616 1px, transparent 1px), linear-gradient(90deg, #161616 1px, transparent 1px);
-  background-size: 12.5% 12.5%; background-position: -1px -1px;
-}
-.scope-box::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #262626; box-shadow: 0 0 0 0 transparent; }
-.scope-box::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #262626; }
-.scope { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
-.scope-tag { position: absolute; left: 12px; top: 10px; z-index: 2; font: 700 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--acc); }
-
 /* ---------- paranoia mode (type "paranoia", or tap the footer logo 5 times) ---------- */
 @keyframes chroma-hue { to { filter: hue-rotate(360deg) saturate(1.6); } }
 html.rave main, html.rave .giant, html.rave .top { animation: chroma-hue 2.6s linear infinite; }

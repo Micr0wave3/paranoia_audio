@@ -62,32 +62,6 @@
     </div>
   </section>
 
-  <section class="lab" id="lab" hidden>
-    <div class="wrap">
-      <h2 class="bar">Signal lab <small>Interactive</small></h2>
-      <div class="lab-grid">
-        <div>
-          <div class="seq" role="group" aria-label="8 by 8 step sequencer"></div>
-          <div class="seq-ctrl">
-            <button class="btn" type="button" data-seq-play>▶ Play</button>
-            <button class="btn line" type="button" data-seq-rand>Randomise</button>
-            <button class="btn line" type="button" data-seq-clear>Clear</button>
-            <label>Tempo <input type="range" min="70" max="170" value="116" data-seq-bpm> <output>116</output></label>
-          </div>
-          <p class="note">An 8 × 8 grid, like the LED matrix on the microBauble. Click or drag to write a pattern. Each row is a note of A minor pentatonic, lowest at the bottom, over a kick on every beat.</p>
-        </div>
-        <div>
-          <div class="scope-box"><canvas class="scope" aria-hidden="true"></canvas><span class="scope-tag">XY · Demo</span></div>
-          <div class="seq-ctrl">
-            <button class="btn line" type="button" data-scope="xy" aria-pressed="true">XY</button>
-            <button class="btn line" type="button" data-scope="time" aria-pressed="false">Time</button>
-          </div>
-          <p class="note">An oscilloscope on the site's own audio. In XY mode it plots the signal against a delayed copy of itself, which turns pitch into shapes. With the sound off it draws a demo figure.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="projects">
     <div class="wrap" data-carousel>
       <h2 class="bar">Paranoia Audio Projects <small class="count">1 / 4</small></h2>

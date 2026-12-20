@@ -63,7 +63,7 @@
       const scale = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24];
       let step = 0;
       const tick = () => {
-        if (!snd.on || snd.seq) return;   // the step sequencer takes over the notes
+        if (!snd.on) return;
         const t = ctx.currentTime + 0.05;
         if (Math.random() < (step % 4 === 0 ? 0.85 : 0.45)) {
           const n = scale[Math.floor(Math.random() * scale.length)];
@@ -297,7 +297,7 @@
       b.addEventListener("pointerleave", () => (b.style.transform = ""));
     });
   }
-  document.addEventListener("click", (e) => { if (e.target.closest("button") && !e.target.closest(".seq")) uiBlip(990); });
+  document.addEventListener("click", (e) => { if (e.target.closest("button")) uiBlip(990); });
 
   /* =========================================================
      LOGO BUILD + GLITCH
@@ -570,7 +570,7 @@
     requestAnimationFrame(tickers);
   };
 
-  // for chroma.js (colour layer, sequencer, scope)
+  // for chroma.js (colour layer)
   window.PA = { snd, startSound, stopSound, toggleSound, spectrum, scramble, mouse, RM, FINE, PAL, accFor };
 
   /* =========================================================
