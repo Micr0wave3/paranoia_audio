@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>paraPortaGuitar · paranoia audio</title>
+<meta name="description" content="paraPortaGuitar: a MagSafe-sized USB-C guitar interface for iPhone and iPad, with an XMOS XU316 and a TI TAC5212. Class compliant, open hardware and firmware.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/fx.css">
+<script>(function(){var h=document.documentElement;h.classList.add("fx");try{if(!sessionStorage.getItem("pa-booted")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("fx-boot")}catch(e){}})();</script>
+
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="paranoia audio"></a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">All projects</a>
+      <a href="../about.html">About me</a>
+      <a href="https://github.com/Micr0wave3/paraPortaGuitar">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="p-head">
+    <div class="wrap">
+      <h1>paraPortaGuitar</h1>
+      <p class="one">Guitar → USB-C → GarageBand.</p>
+      <p>A one-channel guitar interface the size of a MagSafe wallet, made to ride on the back of an iPhone or iPad. Plug in the guitar, your headphones and the phone, and play through GarageBand's amps. It's class compliant (USB Audio 2.0), so there's no app and no driver, on iOS, iPadOS, Android, macOS, Windows and Linux. The sibling of the microDAC: the same footprint, the same XMOS core and the same way of building it.</p>
+      <div class="btns">
+        <a class="btn" href="https://github.com/Micr0wave3/paraPortaGuitar">View on GitHub</a>
+        <a class="btn line" href="https://github.com/Micr0wave3/paraPortaGuitar/blob/main/hardware/README.md">Design document</a>
+        <a class="btn line" href="https://github.com/Micr0wave3/paraPortaGuitar/tree/main/hardware/case">Print the case</a>
+      </div>
+      <div class="frame"><img src="../assets/img/paraportaguitar/case.webp" alt="paraPortaGuitar in its 3D-printed graphite case with neon yellow knobs and jack hood"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Specs</h2>
+      <table class="spec">
+        <tr><th>USB / processor</th><td>XMOS XU316, USB Audio Class 2.0, asynchronous, class compliant</td></tr>
+        <tr><th>Guitar input</th><td>6.35 mm jack, 1 MΩ, low-noise CMOS buffer (TI OPA2376)</td></tr>
+        <tr><th>Converters</th><td>TI TAC5212: 119 dB ADC, DAC with headphone driver</td></tr>
+        <tr><th>Gain</th><td>0 to +40 dB in 1 dB steps, full scale at 1.41 V peak</td></tr>
+        <tr><th>Formats</th><td>24-bit, 44.1 to 96 kHz</td></tr>
+        <tr><th>Headphones</th><td>3.5 mm, up to 62.5 mW into 16 Ω</td></tr>
+        <tr><th>Controls</th><td>GAIN and VOLUME knobs (push for monitoring and mute), 6-LED meter, MON and USB lights</td></tr>
+        <tr><th>Power</th><td>USB bus-powered from the phone</td></tr>
+        <tr><th>Board</th><td>Rev 1.0, 4 layers, 64 × 95 mm</td></tr>
+        <tr><th>Parts cost</th><td>About USD 35 per board, plus the PCB</td></tr>
+        <tr><th>Firmware</th><td>1.0 (XMOS lib_xua 5.5.0), updates over USB</td></tr>
+        <tr><th>License</th><td>MIT</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Signal path</h2>
+<pre class="chain">guitar ──6.35 mm──▶ 1 MΩ + OPA2376 buffer ──▶ TAC5212 ADC ──I²S──┐
+                                                                  ▼
+phone / iPad ◀──USB-C, USB Audio 2.0──▶ XMOS XU316 ◀── knobs, LED meter (I²C)
+                                             │ I²S (+ direct monitoring)
+                                             ▼
+                        3.5 mm phones ◀── TAC5212 DAC + headphone driver</pre>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Features</h2>
+      <ul class="list two">
+        <li>A real guitar input. <span>1 MΩ into a low-noise buffer, then differentially into a 119 dB ADC. Even hot humbuckers don't clip at the lowest gain.</span></li>
+        <li>Direct monitoring. <span>Push the GAIN knob to hear the dry guitar in your headphones with about 1 ms of delay.</span></li>
+        <li>No app, no driver. <span>It shows up as paraPortaGuitar, input and output. In GarageBand: a new Amp track, input 1, monitoring on.</span></li>
+        <li>Clean clocks. <span>Asynchronous USB from its own two oscillators, so USB jitter never reaches the converters.</span></li>
+        <li>Out of the camera's way. <span>The guitar jack sticks out of the left edge and the headphones plug into the notch, so nothing covers the lenses.</span></li>
+        <li>A meter that talks back. <span>Six LEDs from −36 dBFS to clip with peak hold; they show each knob's position while you turn it.</span></li>
+        <li>Remembers your gain. <span>Settings are stored in flash and come back at power-up. Firmware updates go over USB.</span></li>
+        <li>A cyberpunk case. <span>Five parts to 3D print without supports: graphite body, neon hood and knobs, a MagSafe ring on the back.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Gallery</h2>
+      <div class="gallery" data-gallery>
+        <button type="button" data-cursor="Zoom"><div class="frame"><img src="../assets/img/paraportaguitar/board-iso.webp" alt="Rev 1.0 board, 3D render with the guitar jack and two knobs" loading="lazy"></div><span>Board, rev 1.0</span></button>
+        <button type="button" data-cursor="Zoom"><div class="frame"><img class="contain" src="../assets/img/paraportaguitar/case-exploded.webp" alt="Case, exploded view: knobs, jack hood, lid, board and tray" loading="lazy"></div><span>Case, exploded</span></button>
+        <button type="button" data-cursor="Zoom"><div class="frame"><img src="../assets/img/paraportaguitar/board-bottom.webp" alt="Board, bottom side with the MagSafe ring outline" loading="lazy"></div><span>Board, bottom</span></button>
+        <button type="button" data-cursor="Zoom"><div class="frame"><img src="../assets/img/paraportaguitar/case-back.webp" alt="Case, back with the MagSafe ring recess" loading="lazy"></div><span>Case, back</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Status</h2>
+      <p>The board passes KiCad's design and electrical checks, and its netlist is checked pin for pin against the design script. The firmware's C parts pass 205 host checks, but the firmware hasn't been built with the XMOS tools yet and no board has been assembled.</p>
+      <div class="status">
+        <div>
+          <h3>Done</h3>
+          <ul class="list">
+            <li>Rev 1.0 board, DRC/ERC clean</li>
+            <li>Gerbers, BOM and CPL for JLCPCB</li>
+            <li>Firmware 1.0: knobs, meter, monitoring, DFU</li>
+            <li>3D-printable case and knobs</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Next</h3>
+          <ul class="list todo">
+            <li>First firmware build with the XMOS tools</li>
+            <li>Assemble and power up the first board</li>
+            <li>Test on iPhone, iPad, Android, macOS and Windows</li>
+            <li>Measure noise, headroom and round-trip latency</li>
+            <li>Rev 1.1 with the fixes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap pager">
+      <a class="btn line" href="pararoom.html">← paraRoom</a>
+      <a class="btn line" href="microdac.html">microDAC →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 paranoia audio</span>
+    <nav aria-label="Projects">
+      <a href="microdac.html">microDAC</a>
+      <a href="parasustain.html">paraSustain</a>
+      <a href="pararoom.html">paraRoom</a>
+      <a href="paraportaguitar.html">paraPortaGuitar</a>
+      <a href="../about.html">About me</a>
+      <a href="https://github.com/Micr0wave3">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+<script src="../js/fx.js"></script>
+</body>
+</html>

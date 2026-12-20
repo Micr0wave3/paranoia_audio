@@ -100,6 +100,12 @@ section { padding-block: clamp(56px, 8vw, 104px); }
 .tabs button:first-child { border-left: 0; }
 .tabs button:hover { background: #1a1a1a; }
 .tabs button[aria-selected="true"] { background: var(--fg); color: var(--bg); }
+@media (max-width: 640px) {   /* four tabs: a 2 x 2 grid on phones */
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .tabs button { border-left: 0; padding: 12px 8px; font-size: 12px; }
+  .tabs button:nth-child(even) { border-left: var(--stroke) solid var(--fg); }
+  .tabs button:nth-child(n+3) { border-top: var(--stroke) solid var(--fg); }
+}
 
 .track {
   display: flex;

@@ -8,6 +8,7 @@ The showcase website for paranoia audio's open-source audio hardware. It's a pla
 | microDAC Zver Edition: MagSafe-sized USB-C DAC | [Micr0wave3/microDAC_Zver_Edition](https://github.com/Micr0wave3/microDAC_Zver_Edition) |
 | paraSustain: guitar sustainer | [Micr0wave3/paraSustain](https://github.com/Micr0wave3/paraSustain) |
 | paraRoom: room-correction box | [Micr0wave3/paraRoom](https://github.com/Micr0wave3/paraRoom) |
+| paraPortaGuitar: USB-C guitar interface for phones | [Micr0wave3/paraPortaGuitar](https://github.com/Micr0wave3/paraPortaGuitar) |
 
 ## Layout
 

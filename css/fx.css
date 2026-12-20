@@ -170,7 +170,7 @@ html.fx-ready .fx-hero.on [data-hero] { opacity: 1; transform: none; }
 
 /* ---------- carousel extras ---------- */
 .tabs { position: relative; isolation: isolate; }
-.tab-ind { position: absolute; top: 0; bottom: 0; left: 0; width: 0; background: #fff; z-index: -1; transition: left .55s var(--ease), width .55s var(--ease); }
+.tab-ind { position: absolute; top: 0; left: 0; width: 0; height: 100%; background: #fff; z-index: -1; transition: left .55s var(--ease), width .55s var(--ease), top .55s var(--ease), height .55s var(--ease); }
 html.fx-ready .tabs button, html.fx-ready .tabs button:hover { background: transparent; transition: color .3s; }
 html.fx-ready .tabs button[aria-selected="true"] { background: transparent; color: #000; }
 .car-prog { flex: 1; height: 3px; background: #262626; margin: 0 24px; position: relative; overflow: hidden; }
