@@ -9,6 +9,7 @@ The showcase website for paranoia audio's open-source audio hardware. It's a pla
 | paraSustain: guitar sustainer | [Micr0wave3/paraSustain](https://github.com/Micr0wave3/paraSustain) |
 | paraRoom: room-correction box | [Micr0wave3/paraRoom](https://github.com/Micr0wave3/paraRoom) |
 | paraPortaGuitar: USB-C guitar interface for phones | [Micr0wave3/paraPortaGuitar](https://github.com/Micr0wave3/paraPortaGuitar) |
+| paraIntercom: Wi-Fi push-to-talk intercom | [Micr0wave3/paraIntercom](https://github.com/Micr0wave3/paraIntercom) |
 
 ## Layout
 
