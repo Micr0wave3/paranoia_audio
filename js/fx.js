@@ -12,8 +12,8 @@
   if (RM) html.classList.add("fx-rm");
 
   // palette, shared with chroma.js through window.PA
-  const PAL = { lime: "#c4ff3a", cyan: "#34e7ff", violet: "#8a5cff", mag: "#ff3dd8", orange: "#ff6a2b", yellow: "#ffe600" };
-  const ACC = { microdac: PAL.lime, parasustain: PAL.orange, pararoom: PAL.cyan, paraportaguitar: PAL.yellow, about: PAL.violet, index: PAL.mag };
+  const PAL = { lime: "#c4ff3a", cyan: "#34e7ff", violet: "#8a5cff", mag: "#ff3dd8", orange: "#ff6a2b", yellow: "#ffe600", red: "#ff2e4a" };
+  const ACC = { microdac: PAL.lime, parasustain: PAL.orange, pararoom: PAL.cyan, paraportaguitar: PAL.yellow, paraintercom: PAL.red, about: PAL.violet, index: PAL.mag };
   const accFor = (path) => {
     const m = /([a-z]+)\.html$/.exec(path.toLowerCase());
     return ACC[m ? m[1] : "index"] || PAL.mag;
