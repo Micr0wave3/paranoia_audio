@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>paraIntercom · paranoia audio</title>
+<meta name="description" content="paraIntercom: a hand-solderable Wi-Fi push-to-talk intercom for every floor of the house, with an ESP32-S3, an 18650 cell and a 3D-printed data-slate case. Open hardware and firmware.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/fx.css">
+<script>(function(){var h=document.documentElement;h.classList.add("fx");try{if(!sessionStorage.getItem("pa-booted")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("fx-boot")}catch(e){}})();</script>
+
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="paranoia audio"></a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">All projects</a>
+      <a href="../about.html">About me</a>
+      <a href="https://github.com/Micr0wave3/paraIntercom">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="p-head">
+    <div class="wrap">
+      <h1>paraIntercom</h1>
+      <p class="one">Hold the key, talk to any floor.</p>
+      <p>A wall-hung push-to-talk intercom for a house with many floors, one unit per floor or room. Turn the knob to pick a room or Everyone, hold the key and speak: the other unit chimes and plays your voice. Units find each other on the home Wi-Fi and talk directly, with no cloud, internet or phone app. Everything on the board can be soldered by hand, and the schematic, board, BOM, case and firmware are all generated from source.</p>
+      <div class="btns">
+        <a class="btn" href="https://github.com/Micr0wave3/paraIntercom">View on GitHub</a>
+        <a class="btn line" href="https://github.com/Micr0wave3/paraIntercom/blob/main/docs/superpowers/specs/2026-12-20-paraintercom-design.md">Design document</a>
+        <a class="btn line" href="https://github.com/Micr0wave3/paraIntercom/tree/main/case">Print the case</a>
+      </div>
+      <div class="frame"><img src="../assets/img/paraintercom/case.webp" alt="paraIntercom in its black data-slate case with a grey nameplate band, a round speaker grille, a corner knob and a talk key"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Specs</h2>
+      <table class="spec">
+        <tr><th>Processor</th><td>Espressif ESP32-S3 (WROOM-1 module, 8 MB flash), 2.4 GHz Wi-Fi</td></tr>
+        <tr><th>Network</th><td>Home Wi-Fi, units talk to each other directly over UDP; no cloud, internet or app</td></tr>
+        <tr><th>Units</th><td>Up to 16 on one network, designed and costed for 6</td></tr>
+        <tr><th>Audio</th><td>Push-to-talk, 16 kHz 16-bit mono in 20 ms frames, with a jitter buffer</td></tr>
+        <tr><th>Microphone</th><td>I²S MEMS mic, switched off in hardware unless the talk key is held</td></tr>
+        <tr><th>Speaker</th><td>40 mm, 4 Ω, driven by an NS4168 2.5 W I²S class-D amplifier</td></tr>
+        <tr><th>Controls</th><td>0.96" white OLED, knurled knob flush in the corner, mechanical MX talk key</td></tr>
+        <tr><th>Power</th><td>One 18650 cell with charger and protection, USB-C, runs while charging</td></tr>
+        <tr><th>Battery life</th><td>Weeks of standby as the design target, not measured yet</td></tr>
+        <tr><th>Board</th><td>Rev 1.0, 2 layers, 94 × 100 mm, hand-solderable parts only</td></tr>
+        <tr><th>Case</th><td>100 × 165 × 40 mm, seven parts printed without supports, hangs on two keyhole slots</td></tr>
+        <tr><th>Firmware</th><td>ESP-IDF 5.5, updates over USB-C</td></tr>
+        <tr><th>License</th><td>MIT</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Signal path</h2>
+<pre class="chain">KITCHEN (calling)                                  BEDROOM (called)
+
+knob ──▶ pick a unit or Everyone                    OLED: "From: Kitchen"
+                │                                              ▲
+hold TALK ──▶ mic powered on                                   │
+                │                                              │
+I²S mic ──▶ ESP32-S3 ══ home Wi-Fi, UDP, 16 kHz ══▶ ESP32-S3 + jitter buffer
+                                                               │ I²S
+                                                               ▼
+                                   40 mm speaker ◀── NS4168 amp: chime, then voice</pre>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Features</h2>
+      <ul class="list two">
+        <li>Call a room, or everyone. <span>Turn the knob to pick a unit by name or Everyone, hold the key and speak. "No answer" and "Busy" show when they apply.</span></li>
+        <li>Quick replies. <span>For 30 seconds after a call the knob is already set to the caller, so holding the key answers straight away.</span></li>
+        <li>A mic that's really off. <span>The microphone has no power unless the talk key is held. That's a hardware switch, not a setting.</span></li>
+        <li>Nothing leaves the house. <span>Units find each other on the home Wi-Fi and stream directly to each other. No cloud, no account, no app.</span></li>
+        <li>Lives on a battery. <span>The screen sleeps and the chip naps between Wi-Fi beacons, aiming for weeks per charge. Plugged into USB-C it stays instantly awake.</span></li>
+        <li>Set up from a phone. <span>A new unit opens its own Wi-Fi network with a setup page: give it a name and the home network, and it joins the others.</span></li>
+        <li>Solder it yourself. <span>Leaded chips and 0805 parts only. The mic and the USB-C socket sit on small ready-made boards wired with keyed cables.</span></li>
+        <li>A data-slate case. <span>Black body, grey nameplate band and a round speaker eye with a lens in the middle, a nod to HAL 9000. Every part prints face down.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Gallery</h2>
+      <div class="gallery" data-gallery>
+        <button type="button" data-cursor="Zoom"><div class="frame"><img src="../assets/img/paraintercom/board-top.webp" alt="Rev 1.0 board, top side with the ESP32-S3 module, the speaker cutout and the talk key socket" loading="lazy"></div><span>Board, rev 1.0</span></button>
+        <button type="button" data-cursor="Zoom"><div class="frame"><img src="../assets/img/paraintercom/case-exploded.webp" alt="Case, exploded view from behind: back cover, board with the 18650 holder, front shell, nameplate band and knob" loading="lazy"></div><span>Case, exploded</span></button>
+        <button type="button" data-cursor="Zoom"><div class="frame"><img src="../assets/img/paraintercom/board-bottom.webp" alt="Board, bottom side with the 18650 cell holder, BOOT and RESET buttons and the USB cable header" loading="lazy"></div><span>Board, bottom</span></button>
+        <button type="button" data-cursor="Zoom"><div class="frame"><img src="../assets/img/paraintercom/case-back.webp" alt="Case, back with two keyhole slots for hanging and a vent" loading="lazy"></div><span>Case, back</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="bar">Status</h2>
+      <p>The design is finished and every automated check passes: KiCad's electrical and design rule checks, the tests on the board and case files, the firmware's host tests and its ESP-IDF build. No unit has been built yet.</p>
+      <div class="status">
+        <div>
+          <h3>Done</h3>
+          <ul class="list">
+            <li>Rev 1.0 board, ERC/DRC clean</li>
+            <li>Gerbers, schematic PDF and BOM (LCSC and AliExpress)</li>
+            <li>Firmware: calls, replies, setup page, battery saving</li>
+            <li>3D-printable case, no supports</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Next</h3>
+          <ul class="list todo">
+            <li>Build the first unit and run the bring-up checklist</li>
+            <li>Measure latency, audio level and battery life</li>
+            <li>Build the rest of the set of six</li>
+            <li>Rev 1.1 with the fixes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap pager">
+      <a class="btn line" href="paraportaguitar.html">← paraPortaGuitar</a>
+      <a class="btn line" href="microdac.html">microDAC →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 paranoia audio</span>
+    <nav aria-label="Projects">
+      <a href="microdac.html">microDAC</a>
+      <a href="parasustain.html">paraSustain</a>
+      <a href="pararoom.html">paraRoom</a>
+      <a href="paraportaguitar.html">paraPortaGuitar</a>
+      <a href="paraintercom.html">paraIntercom</a>
+      <a href="../about.html">About me</a>
+      <a href="https://github.com/Micr0wave3">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+<script src="../js/fx.js"></script>
+</body>
+</html>
