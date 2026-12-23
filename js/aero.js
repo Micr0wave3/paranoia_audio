@@ -257,16 +257,15 @@
   $$("[data-defender]").forEach((d) => {
     const items = $$(".threat", d), bar = $(".meter i", d), line = $(".scan p", d), head = $(".alert b", d), sub = $(".alert span", d);
     const files = ["C:\\Desk\\drawer\\dongles\\old\\older\\", "C:\\Phone\\back\\magnets.sys", "C:\\Guitar\\neck_pickup\\routing_template.pdf", "C:\\Studio\\menu_bar\\calibrator.exe", "C:\\Kitchen\\listening\\always.dll", "C:\\Wallet\\remaining.txt", "C:\\Users\\you\\receipts\\do_not_open\\"];
-    const count = () => items.filter((t) => t.isConnected && t.dataset.self == null).length;
+    const count = () => items.filter((t) => t.isConnected).length;
     const report = () => {
-      const n = count(), self = items.some((t) => t.dataset.self != null);
+      const n = count();
       d.classList.toggle("safe", n === 0);
       head.textContent = n ? `${n} ${n === 1 ? "competitor" : "competitors"} found on your desk` : "Your desk is protected";
-      sub.textContent = n ? "Quarantine them before they release a Pro version." : self ? "Mostly. One item can't be removed." : "Until the next firmware update.";
+      sub.textContent = n ? "Quarantine them before they release a Pro version." : "The competition is in the bin. Collection is on Thursday.";
     };
     items.forEach((t) => $("button", t).addEventListener("click", (e) => {
       const b = e.currentTarget;
-      if (t.dataset.self != null) { b.textContent = "Can't remove"; b.disabled = true; sfx([50, 49], .14, .16); return toast("Access denied. This item owns the website."); }
       if (t.dataset.stubborn != null && !t.dataset.tried) { t.dataset.tried = 1; b.textContent = "Try again"; sfx([50, 49], .14, .16); return toast("Quarantine failed. There are four more of these in the drawer."); }
       const nextBtn = (t.nextElementSibling || t.previousElementSibling)?.querySelector?.("button");
       t.style.height = t.offsetHeight + "px"; t.offsetHeight; t.classList.add("gone"); t.style.height = t.style.paddingBlock = "0px"; sfx([84, 88, 91], .07, .05);
@@ -369,7 +368,7 @@
   }
 
   /* =========================================================
-     paraMessenger: the dongle would like a word
+     paraMessenger: the dongle signs in and regrets it
      ========================================================= */
   if (html.dataset.page === "home" && !store.get("pa-chat", sessionStorage)) {
     setTimeout(() => {
@@ -381,11 +380,11 @@
     }, 16000);
   }
   function chat() {
-    const SAY = [["d", "hey"], ["d", "heard you're a DAC too"], ["m", "32-bit / 384 kHz. DSD. An 80-LED spectrum display."], ["d", "cool cool"], ["d", "i'm nine dollars"], ["m", "I have a CNC aluminium case."],
-      ["d", "have?"], ["m", "I have a CNC aluminium case design."], ["d", "i've been through the wash twice"], ["d", "still work btw"], ["n", "nine_dollar_dongle just sent you a nudge!"], ["m", "I'm telling the XMOS."], ["s", "microDAC appears to be offline."]];
-    const BACK = ["k", "sorry can't hear you, someone's using me for a call", "that's a lot of words for someone without a case", "gtg, being borrowed forever"];
+    const SAY = [["d", "hey"], ["d", "is this where the DACs hang out?"], ["m", "It's where they hang. You dangle."], ["d", "i only cost nine dollars"], ["m", "And you look every cent of it."], ["d", "people love me"], ["m", "People lose you. It's different."],
+      ["d", "i fit in any pocket"], ["m", "So does lint."], ["d", "apple made me!!"], ["m", "Apple removed a hole and sold you as the plug."], ["n", "microDAC just sent a nudge!"], ["d", "ow. i only have the one cable"], ["s", "nine_dollar_dongle has fallen down the back of the sofa."]];
+    const BACK = ["ok that one hurt", "i'm telling the genius bar", "please. i have a family. four of them. in a drawer", "can someone come and get me, it's dark in here"];
     const w = el(`<section class="win chat" aria-label="Conversation"><div style="display:flex;gap:8px"><p class="bar" style="flex:1;margin:0">${icon("chat", "#3aa91f")}<span class="t">nine_dollar_dongle</span></p><div class="ctl"><button type="button" aria-label="Close conversation" style="border-radius:0 0 6px 6px">${X("M1.500 1.500L9.500 9.500M9.500 1.500L1.500 9.500")}</button></div></div>
-      <div class="client"><div class="log" role="log" tabindex="0" aria-label="Messages"></div><form><input aria-label="Message" placeholder="Defend the microDAC" autocomplete="off" maxlength="200"><button class="btn small">Send</button></form></div></section>`);
+      <div class="client"><div class="log" role="log" tabindex="0" aria-label="Messages"></div><form><input aria-label="Message" placeholder="Say something to the dongle" autocomplete="off" maxlength="200"><button class="btn small">Send</button></form></div></section>`);
     document.body.append(w); const log = $(".log", w); let alive = true;
     $(".ctl button", w).addEventListener("click", () => { alive = false; w.remove(); });
     const add = (who, text) => { const p = document.createElement("p"); if (who === "s" || who === "n") p.className = "sys"; else { const b = document.createElement("b"); b.textContent = { d: "nine_dollar_dongle says:", m: "microDAC says:", y: "You say:" }[who]; p.append(b); } p.append(text); log.append(p); log.scrollTop = 1e6; if (who === "d") sfx([84, 79], .06, .07); if (who === "n") { w.classList.remove("nudge"); w.offsetWidth; w.classList.add("nudge"); sfx([48, 48, 48], .16, .08); } };
