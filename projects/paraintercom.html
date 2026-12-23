@@ -1,36 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="aurora" data-page="paraintercom" data-root="../" style="--acc:#d02a1c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>paraIntercom · paranoia audio</title>
 <meta name="description" content="paraIntercom: a hand-solderable Wi-Fi push-to-talk intercom for every floor of the house, with an ESP32-S3, an 18650 cell and a 3D-printed data-slate case. Open hardware and firmware.">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-aero.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="../css/fx.css">
-<link rel="stylesheet" href="../css/chroma.css">
-<script>(function(){var h=document.documentElement;h.classList.add("fx");try{if(!sessionStorage.getItem("pa-booted")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("fx-boot")}catch(e){}})();</script>
-
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/aero.css">
+<script>(function(h){h.classList.add("js");try{var s=localStorage.getItem("pa-scene");if(s)h.dataset.scene=s;if(!sessionStorage.getItem("pa-welcome")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("boot")}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="paranoia audio"></a>
-    <nav aria-label="Main">
-      <a href="../index.html#projects">All projects</a>
-      <a href="../about.html">About me</a>
-      <a href="https://github.com/Micr0wave3/paraIntercom">GitHub</a>
-    </nav>
-  </div>
-</header>
-
 <main>
-  <section class="p-head">
-    <div class="wrap">
+  <nav class="addr" aria-label="Breadcrumb"><a class="navorb" href="paraportaguitar.html" aria-label="paraPortaGuitar" title="paraPortaGuitar"><svg aria-hidden="true"><use href="../assets/icons.svg#left"/></svg></a><a class="navorb" href="microdac.html" aria-label="microDAC" title="microDAC"><svg aria-hidden="true"><use href="../assets/icons.svg#right"/></svg></a>
+    <div class="crumbs"><svg class="ico" aria-hidden="true" style="--c:#1487d8"><use href="../assets/icons.svg#home"/></svg><a href="../index.html">paranoia audio</a><i>▶</i><a href="../index.html#projects">Projects</a><i>▶</i><span aria-current="page">paraIntercom</span></div>
+  </nav>
+  <section class="win p-head">
+    <p class="bar"><svg class="ico" aria-hidden="true"><use href="../assets/icons.svg#music"/></svg><span class="t">paraIntercom</span></p>
+    <div class="client">
+      <div>
       <h1>paraIntercom</h1>
       <p class="one">Hold the key, talk to any floor.</p>
       <p>A wall-hung push-to-talk intercom for a house with many floors, one unit per floor or room. Turn the knob to pick a room or Everyone, hold the key and speak: the other unit chimes and plays your voice. Units find each other on the home Wi-Fi and talk directly, with no cloud, internet or phone app. Everything on the board can be soldered by hand, and the schematic, board, BOM, case and firmware are all generated from source.</p>
@@ -39,13 +29,14 @@
         <a class="btn line" href="https://github.com/Micr0wave3/paraIntercom/blob/main/docs/superpowers/specs/2026-12-20-paraintercom-design.md">Design document</a>
         <a class="btn line" href="https://github.com/Micr0wave3/paraIntercom/tree/main/case">Print the case</a>
       </div>
-      <div class="frame"><img src="../assets/img/paraintercom/case.webp" alt="paraIntercom in its black data-slate case with a grey nameplate band, a round speaker grille, a corner knob and a talk key"></div>
+      </div>
+      <div class="shot"><div class="frame"><img src="../assets/img/paraintercom/case.webp" alt="paraIntercom in its black data-slate case with a grey nameplate band, a round speaker grille, a corner knob and a talk key"></div></div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <h2 class="bar">Specs</h2>
+  <section class="win">
+    <h2 class="bar"><svg class="ico" aria-hidden="true"><use href="../assets/icons.svg#list"/></svg><span class="t">Specs</span></h2>
+    <div class="client">
       <table class="spec">
         <tr><th>Processor</th><td>Espressif ESP32-S3 (WROOM-1 module, 8 MB flash), 2.4 GHz Wi-Fi</td></tr>
         <tr><th>Network</th><td>Home Wi-Fi, units talk to each other directly over UDP; no cloud, internet or app</td></tr>
@@ -64,9 +55,9 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <h2 class="bar">Signal path</h2>
+  <section class="win">
+    <h2 class="bar"><svg class="ico" aria-hidden="true"><use href="../assets/icons.svg#wave"/></svg><span class="t">Signal path</span></h2>
+    <div class="client">
 <pre class="chain">KITCHEN (calling)                                  BEDROOM (called)
 
 knob ──▶ pick a unit or Everyone                    OLED: "From: Kitchen"
@@ -80,9 +71,9 @@ I²S mic ──▶ ESP32-S3 ══ home Wi-Fi, UDP, 16 kHz ══▶ ESP32-S3 + 
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <h2 class="bar">Features</h2>
+  <section class="win">
+    <h2 class="bar"><svg class="ico" aria-hidden="true"><use href="../assets/icons.svg#star"/></svg><span class="t">Features</span></h2>
+    <div class="client">
       <ul class="list two">
         <li>Call a room, or everyone. <span>Turn the knob to pick a unit by name or Everyone, hold the key and speak. "No answer" and "Busy" show when they apply.</span></li>
         <li>Quick replies. <span>For 30 seconds after a call the knob is already set to the caller, so holding the key answers straight away.</span></li>
@@ -96,9 +87,38 @@ I²S mic ──▶ ESP32-S3 ══ home Wi-Fi, UDP, 16 kHz ══▶ ESP32-S3 + 
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <h2 class="bar">Gallery</h2>
+  <section class="win def" id="threats" data-defender>
+    <h2 class="bar"><svg class="ico" aria-hidden="true" style="--c:#d0401c"><use href="../assets/icons.svg#shield"/></svg><span class="t">paraDefender: things this copies</span></h2>
+    <div class="client">
+      <div class="alert"><div class="bad"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#c01f08" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#ff9a6a" opacity=".6"/><path d="M20 13V26M20 32V33" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div><div class="ok"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#2f9a10" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#c8ff9a" opacity=".6"/><path d="M12 25L18 31L29 17" fill="none" stroke="#fff" stroke-width="4"/></svg></div><div><b>2 competitors found on your desk</b><span>Quarantine them before they release a Pro version.</span></div></div>
+      <div class="scan"><p>Scan complete.</p><div class="meter"><i style="--p:0%"></i></div></div>
+        <article class="threat">
+          <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#c01f08" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#ff9a6a" opacity=".6"/><path d="M20 13V26M20 32V33" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+          <div>
+            <h3>Amazon Echo Drop In <small>from your privacy</small></h3>
+            <p class="sev high">Severe: always up for a chat</p>
+            <p>They named an intercom “Drop In”, like a mother-in-law or a SWAT team. In 2025 Amazon retired the setting that let some Echos handle your voice without sending the recording to the cloud. So “Alexa, drop in on the kitchen” now visits a data centre on its way to the kitchen. The kitchen is right there. You can smell it.</p>
+            <p class="vs">Them: a trip to the cloud. Us: your own Wi-Fi, and a microphone with no power until you hold the key.</p>
+          </div>
+          <button type="button" class="btn small">Quarantine</button>
+        </article>
+        <article class="threat">
+          <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#d88a00" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#ffe08a" opacity=".6"/><path d="M20 13V26M20 32V33" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+          <div>
+            <h3>Google Home <small>feature discontinued</small></h3>
+            <p class="sev mid">Moderate: natural causes</p>
+            <p>Google took “Call Home” out of the Google Home app in late 2025. Think about that sentence. What is left is Broadcast, which plays your message in the other room and doesn’t let anyone answer. After years of research, Google has invented shouting down the stairs.</p>
+            <p class="vs">Them: removed in an update. Us: open source, so we can only be abandoned by you personally.</p>
+          </div>
+          <button type="button" class="btn small">Quarantine</button>
+        </article>
+      <p class="fine">These are jokes, not measurements. Prices are what the makers or shops were asking in December 2026, or at launch where it says so. All names belong to their owners, who have nothing to do with this page and who have, unlike us, shipped something.</p>
+    </div>
+  </section>
+
+  <section class="win">
+    <h2 class="bar"><svg class="ico" aria-hidden="true"><use href="../assets/icons.svg#image"/></svg><span class="t">Gallery</span></h2>
+    <div class="client">
       <div class="gallery" data-gallery>
         <button type="button" data-cursor="Zoom"><div class="frame"><img src="../assets/img/paraintercom/board-top.webp" alt="Rev 1.0 board, top side with the ESP32-S3 module, the speaker cutout and the talk key socket" loading="lazy"></div><span>Board, rev 1.0</span></button>
         <button type="button" data-cursor="Zoom"><div class="frame"><img src="../assets/img/paraintercom/case-exploded.webp" alt="Case, exploded view from behind: back cover, board with the 18650 holder, front shell, nameplate band and knob" loading="lazy"></div><span>Case, exploded</span></button>
@@ -108,9 +128,9 @@ I²S mic ──▶ ESP32-S3 ══ home Wi-Fi, UDP, 16 kHz ══▶ ESP32-S3 + 
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <h2 class="bar">Status</h2>
+  <section class="win">
+    <h2 class="bar"><svg class="ico" aria-hidden="true"><use href="../assets/icons.svg#gauge"/></svg><span class="t">Status</span></h2>
+    <div class="client">
       <p>The design is finished and every automated check passes: KiCad's electrical and design rule checks, the tests on the board and case files, the firmware's host tests and its ESP-IDF build. No unit has been built yet.</p>
       <div class="status">
         <div>
@@ -135,31 +155,37 @@ I²S mic ──▶ ESP32-S3 ══ home Wi-Fi, UDP, 16 kHz ══▶ ESP32-S3 + 
     </div>
   </section>
 
-  <section>
-    <div class="wrap pager">
-      <a class="btn line" href="paraportaguitar.html">← paraPortaGuitar</a>
-      <a class="btn line" href="microdac.html">microDAC →</a>
-    </div>
-  </section>
+  <div class="pager">
+    <a class="btn line" href="paraportaguitar.html">← paraPortaGuitar</a>
+    <a class="btn line" href="microdac.html">microDAC →</a>
+  </div>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <span>© 2026 paranoia audio</span>
-    <nav aria-label="Projects">
-      <a href="microdac.html">microDAC</a>
-      <a href="parasustain.html">paraSustain</a>
-      <a href="pararoom.html">paraRoom</a>
-      <a href="paraportaguitar.html">paraPortaGuitar</a>
-      <a href="paraintercom.html">paraIntercom</a>
-      <a href="../about.html">About me</a>
-      <a href="https://github.com/Micr0wave3">GitHub</a>
-    </nav>
-  </div>
+  <nav aria-label="Projects">
+    <a href="../projects/microdac.html">microDAC</a>
+    <a href="../projects/parasustain.html">paraSustain</a>
+    <a href="../projects/pararoom.html">paraRoom</a>
+    <a href="../projects/paraportaguitar.html">paraPortaGuitar</a>
+    <a href="../projects/paraintercom.html">paraIntercom</a>
+    <a href="../about.html">About me</a>
+    <a href="https://github.com/Micr0wave3">GitHub</a>
+  </nav>
+  <p style="max-width:none" data-odo hidden>You have been here <span class="odo" role="img"></span> times. We're counting, but only in this browser.</p>
+  <p style="max-width:none">© 2026 Aliaksandr Parakhnevich · paranoia audio · Best viewed at 1024 × 768 with the lights off</p>
 </footer>
 
-<script src="../js/site.js"></script>
-<script src="../js/fx.js"></script>
-<script src="../js/chroma.js"></script>
+<nav class="taskbar" aria-label="Main">
+  <a class="orb" href="../index.html" aria-label="Home"><svg viewBox="336 615 266 421" aria-hidden="true"><g fill="#fff" fill-rule="evenodd"><path d="M343 622L595 622L595 822L397 822L397 1029L343 1029ZM397 676H541V768H397Z"/><path d="M441 868L595 868L595 1029L541 1029L541 1010L495 1010L495 1029L441 1029ZM495 922H541V962H495Z"/><path d="M423 700H515V744H423Z"/></g></svg></a>
+  <div class="tasks">
+    <a href="../index.html#projects"><svg class="ico" aria-hidden="true" style="--c:#e0a010"><use href="../assets/icons.svg#folder"/></svg><span>Projects</span></a>
+    <a href="#threats"><svg class="ico" aria-hidden="true" style="--c:#d0401c"><use href="../assets/icons.svg#shield"/></svg><span>paraDefender</span></a>
+    <a href="../about.html"><svg class="ico" aria-hidden="true" style="--c:#7a55d8"><use href="../assets/icons.svg#user"/></svg><span>About me</span></a>
+    <a href="../index.html#contact"><svg class="ico" aria-hidden="true" style="--c:#1487d8"><use href="../assets/icons.svg#mail"/></svg><span>Contact</span></a>
+  </div>
+</nav>
+
+<script src="../js/scene.js"></script>
+<script src="../js/aero.js"></script>
 </body>
 </html>

@@ -1,40 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="day" data-page="about" data-root="" style="--acc:#0a78c8">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aliaksandr Parakhnevich · paranoia audio</title>
 <meta name="description" content="Aliaksandr Parakhnevich: mechanical engineer specialising in acoustics, MSc Engineering Acoustics at DTU. Education, experience, skills and projects.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-aero.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/fx.css">
-<link rel="stylesheet" href="css/chroma.css">
-<script>(function(){var h=document.documentElement;h.classList.add("fx");try{if(!sessionStorage.getItem("pa-booted")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("fx-boot")}catch(e){}})();</script>
-
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/aero.css">
+<script>(function(h){h.classList.add("js");try{var s=localStorage.getItem("pa-scene");if(s)h.dataset.scene=s;if(!sessionStorage.getItem("pa-welcome")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("boot")}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="paranoia audio"></a>
-    <nav aria-label="Main">
-      <a href="index.html#projects">Projects</a>
-      <a href="about.html" aria-current="page">About me</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
 <main>
-
-  <!-- ===== INTRO ===== -->
-  <section class="p-head">
-    <div class="wrap me">
-      <!-- PLACEHOLDER: replace with <img src="assets/img/me.jpg" alt="Aliaksandr Parakhnevich"> -->
-      <div class="frame photo">Photo</div>
+  <nav class="addr" aria-label="Breadcrumb"><a class="navorb" href="index.html" aria-label="Desktop" title="Desktop"><svg aria-hidden="true"><use href="assets/icons.svg#left"/></svg></a><a class="navorb" href="projects/microdac.html" aria-label="microDAC" title="microDAC"><svg aria-hidden="true"><use href="assets/icons.svg#right"/></svg></a>
+    <div class="crumbs"><svg class="ico" aria-hidden="true" style="--c:#1487d8"><use href="assets/icons.svg#home"/></svg><a href="index.html">paranoia audio</a><i>▶</i><span aria-current="page">About me</span></div>
+  </nav>
+  <section class="win p-head">
+    <p class="bar"><svg class="ico" aria-hidden="true" style="--c:#7a55d8"><use href="assets/icons.svg#user"/></svg><span class="t">User account</span></p>
+    <div class="client me">
+      <!-- PLACEHOLDER: replace the svg with <img src="assets/img/me.jpg" alt="Aliaksandr Parakhnevich"> -->
+      <div class="tile"><svg viewBox="0 0 200 200" role="img" aria-label="Placeholder account picture"><defs><linearGradient id="ts" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b6fd0"/><stop offset="1" stop-color="#c9f0ff"/></linearGradient><radialGradient id="tb" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#ffd36a"/><stop offset=".6" stop-color="#e8541a"/><stop offset="1" stop-color="#8a1c00"/></radialGradient></defs><rect width="200" height="200" fill="url(#ts)"/><path d="M0 150Q60 110 120 140T200 130V200H0Z" fill="#7cc71f"/><path d="M0 170Q80 140 200 168V200H0Z" fill="#3f8f12"/><path d="M100 168C62 128 48 92 54 62C60 42 140 42 146 62C152 92 138 128 100 168Z" fill="url(#tb)" stroke="#fff" stroke-width="3"/><path d="M62 66C70 50 130 50 138 66C134 84 66 90 62 66Z" fill="#fff" opacity=".55"/></svg></div>
       <div>
         <h1>Aliaksandr Parakhnevich</h1>
         <p class="one">Mechanical engineer specialising in acoustics. MSc Engineering Acoustics, DTU.</p>
@@ -50,10 +37,9 @@
     </div>
   </section>
 
-  <!-- ===== EDUCATION ===== -->
-  <section>
-    <div class="wrap">
-      <h2 class="bar">Education</h2>
+  <section class="win">
+    <h2 class="bar"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#book"/></svg><span class="t">Education</span></h2>
+    <div class="client">
       <ul class="cv">
         <li>
           <span class="when">2026 – 2028 (expected)</span>
@@ -76,10 +62,9 @@
     </div>
   </section>
 
-  <!-- ===== EXPERIENCE ===== -->
-  <section>
-    <div class="wrap">
-      <h2 class="bar">Experience</h2>
+  <section class="win">
+    <h2 class="bar"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#tool"/></svg><span class="t">Experience</span></h2>
+    <div class="client">
       <ul class="cv">
         <li>
           <span class="when">2026 – now</span>
@@ -101,10 +86,9 @@
     </div>
   </section>
 
-  <!-- ===== ENGINEERING PROJECTS ===== -->
-  <section>
-    <div class="wrap">
-      <h2 class="bar">Engineering projects</h2>
+  <section class="win">
+    <h2 class="bar"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#tool"/></svg><span class="t">Engineering projects</span></h2>
+    <div class="client">
       <ul class="cv">
         <li>
           <span class="when">2025 – 2026</span>
@@ -122,10 +106,9 @@
     </div>
   </section>
 
-  <!-- ===== SKILLS ===== -->
-  <section>
-    <div class="wrap">
-      <h2 class="bar">Skills</h2>
+  <section class="win">
+    <h2 class="bar"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#gauge"/></svg><span class="t">Skills</span></h2>
+    <div class="client">
       <table class="spec">
         <tr><th>Acoustics</th><td>Electroacoustic measurement, transducer characterisation, modal and vibration analysis, signal processing, FIR and IIR filter design</td></tr>
         <tr><th>CAD and simulation</th><td>Fusion 360, SolidWorks, Ansys (structural, modal and vibration analysis), GD&amp;T and design for manufacture</td></tr>
@@ -137,10 +120,9 @@
     </div>
   </section>
 
-  <!-- ===== OTHER PROJECTS ===== -->
-  <section id="other">
-    <div class="wrap">
-      <h2 class="bar">Other projects</h2>
+  <section class="win" id="other">
+    <h2 class="bar"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#folder"/></svg><span class="t">Other projects</span></h2>
+    <div class="client">
       <div class="cards">
         <article>
           <div class="frame"><img src="assets/img/other/microwallet.webp" alt="microWallet, 3D render" loading="lazy"></div>
@@ -175,10 +157,9 @@
     </div>
   </section>
 
-  <!-- ===== CONTACT ===== -->
-  <section id="contact">
-    <div class="wrap">
-      <h2 class="bar">Contact</h2>
+  <section class="win" id="contact">
+    <h2 class="bar"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg><span class="t">Contact</span></h2>
+    <div class="client">
       <div class="cols">
         <h3>Get in touch</h3>
         <div>
@@ -188,25 +169,33 @@
       </div>
     </div>
   </section>
-
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <span>© 2026 Aliaksandr Parakhnevich · paranoia audio</span>
-    <nav aria-label="Site">
-      <a href="projects/microdac.html">microDAC</a>
-      <a href="projects/parasustain.html">paraSustain</a>
-      <a href="projects/pararoom.html">paraRoom</a>
-      <a href="projects/paraportaguitar.html">paraPortaGuitar</a>
-      <a href="projects/paraintercom.html">paraIntercom</a>
-      <a href="about.html">About me</a>
-      <a href="https://github.com/Micr0wave3">GitHub</a>
-    </nav>
-  </div>
+  <nav aria-label="Projects">
+    <a href="projects/microdac.html">microDAC</a>
+    <a href="projects/parasustain.html">paraSustain</a>
+    <a href="projects/pararoom.html">paraRoom</a>
+    <a href="projects/paraportaguitar.html">paraPortaGuitar</a>
+    <a href="projects/paraintercom.html">paraIntercom</a>
+    <a href="about.html">About me</a>
+    <a href="https://github.com/Micr0wave3">GitHub</a>
+  </nav>
+  <p style="max-width:none" data-odo hidden>You have been here <span class="odo" role="img"></span> times. We're counting, but only in this browser.</p>
+  <p style="max-width:none">© 2026 Aliaksandr Parakhnevich · paranoia audio · Best viewed at 1024 × 768 with the lights off</p>
 </footer>
 
-<script src="js/fx.js"></script>
-<script src="js/chroma.js"></script>
+<nav class="taskbar" aria-label="Main">
+  <a class="orb" href="index.html" aria-label="Home"><svg viewBox="336 615 266 421" aria-hidden="true"><g fill="#fff" fill-rule="evenodd"><path d="M343 622L595 622L595 822L397 822L397 1029L343 1029ZM397 676H541V768H397Z"/><path d="M441 868L595 868L595 1029L541 1029L541 1010L495 1010L495 1029L441 1029ZM495 922H541V962H495Z"/><path d="M423 700H515V744H423Z"/></g></svg></a>
+  <div class="tasks">
+    <a href="index.html#projects"><svg class="ico" aria-hidden="true" style="--c:#e0a010"><use href="assets/icons.svg#folder"/></svg><span>Projects</span></a>
+    <a href="index.html#threats"><svg class="ico" aria-hidden="true" style="--c:#d0401c"><use href="assets/icons.svg#shield"/></svg><span>paraDefender</span></a>
+    <a href="about.html" aria-current="page"><svg class="ico" aria-hidden="true" style="--c:#7a55d8"><use href="assets/icons.svg#user"/></svg><span>About me</span></a>
+    <a href="#contact"><svg class="ico" aria-hidden="true" style="--c:#1487d8"><use href="assets/icons.svg#mail"/></svg><span>Contact</span></a>
+  </div>
+</nav>
+
+<script src="js/scene.js"></script>
+<script src="js/aero.js"></script>
 </body>
 </html>

@@ -1,84 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="day" data-page="home" data-root="" style="--acc:#0a78c8">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>paranoia audio · open-source audio hardware</title>
 <meta name="description" content="paranoia audio designs open-source audio hardware: a pocket USB-C DAC, a guitar interface for phones, a guitar sustainer, a room-correction box and a Wi-Fi intercom.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-aero.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/fx.css">
-<link rel="stylesheet" href="css/chroma.css">
-<script>(function(){var h=document.documentElement;h.classList.add("fx");try{if(!sessionStorage.getItem("pa-booted")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("fx-boot")}catch(e){}})();</script>
-
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/aero.css">
+<script>(function(h){h.classList.add("js");try{var s=localStorage.getItem("pa-scene");if(s)h.dataset.scene=s;if(!sessionStorage.getItem("pa-welcome")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("boot")}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="paranoia audio"></a>
-    <nav aria-label="Main">
-      <a href="#projects">Projects</a>
-      <a href="about.html">About me</a>
-      <a href="#contact">Contact</a>
-      <a class="gh" href="https://github.com/Micr0wave3">GitHub</a>
-    </nav>
-  </div>
-</header>
-
 <main>
 
-  <section class="intro fx-hero">
-    <canvas class="ridge" aria-hidden="true"></canvas>
-    <div class="hud" aria-hidden="true">Signal <b>live</b><br>46 ch · 110 pt<br>Move the mouse<br><em>Type the brand name</em></div>
-    <div class="wrap">
-      <h1><svg class="logo-svg" viewBox="313 592 1362 663" role="img" aria-label="paranoia audio"><g fill="#fff" fill-rule="evenodd"><path class="blk" style="--i:0" d="M343 622 L595 622 L595 822 L397 822 L397 1029 L343 1029ZM397 676H541V768H397Z"/><path class="blk" style="--i:1" d="M428 700H510A5 5 0 0 1 515 705V739A5 5 0 0 1 510 744H428A5 5 0 0 1 423 739V705A5 5 0 0 1 428 700ZM429.0 707.0H452.0V737.0H429.0ZM486.0 707.0H509.0V737.0H486.0ZM469 710.5H469A4 4 0 0 1 473 714.5V729.5A4 4 0 0 1 469 733.5H469A4 4 0 0 1 465 729.5V714.5A4 4 0 0 1 469 710.5Z"/><path class="blk" style="--i:2" d="M441 868 L595 868 L595 1029 L541 1029 L541 1010 L495 1010 L495 1029 L441 1029ZM495 922H541V962H495Z"/><path class="blk" style="--i:3" d="M826 868 L980 868 L980 1029 L926 1029 L926 1010 L880 1010 L880 1029 L826 1029ZM880 922H926V962H880Z"/><path class="blk" style="--i:4" d="M639 622 L844 622 L844 822 L747 822 L794 869 L794 1029 L740 1029 L740 869 L693 822 L693 1029 L639 1029ZM693 676H790V768H693Z"/><path class="blk" style="--i:5" d="M885 622 L939 622 L1090 963.428 L1090 622 L1144 622 L1144 1029 L1090 1029 L939 687.572 L939 822 L885 822Z"/><path class="blk" style="--i:6" d="M1189 622 L1645 622 L1645 676 L1444 676 L1444 975 L1645 975 L1645 1029 L1189 1029 L1189 975 L1390 975 L1390 676 L1189 676Z"/><path class="blk" style="--i:7" d="M1189 722H1343V929H1189ZM1243 776H1289V836H1243Z"/><path class="blk" style="--i:8" d="M1491 722 L1645 722 L1645 929 L1591 929 L1591 897 L1545 897 L1545 929 L1491 929ZM1545 776H1591V836H1545Z"/><path class="barpath" d="M343 1075H1645V1225H343ZM397 1129H585V1154H397ZM397 1184H585V1225H397ZM693 1075H889V1171H693ZM997 1129 L1157.5 1129 L1189 1150 L1157.5 1171 L997 1171ZM1243 1113H1257V1187H1243ZM1323 1113H1337V1187H1323ZM1391 1129H1591V1171H1391Z"/></g><rect class="rule" x="343" y="1051" width="1302" height="2" fill="#777"/></svg></h1>
-      <p class="say" data-hero>Open-source audio hardware, designed from the schematic up.</p>
-      <p data-hero style="--d:.25s">A pocket DAC that clips to your phone, a guitar interface that rides on it, a sustainer that keeps a guitar ringing, a box that corrects your room and an intercom that calls between floors. Every board, firmware and tool is published on GitHub.</p>
-      <div class="btns" data-hero style="--d:.4s">
-        <a class="btn" href="#projects">See the projects</a>
-        <button class="btn line" type="button" data-sound>▶ Sound on</button>
+  <section class="hero" aria-label="paranoia audio">
+    <div>
+      <h1><svg class="logo" viewBox="313 592 1362 663" role="img" aria-label="paranoia audio">
+        <defs>
+          <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="622" x2="0" y2="1225"><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#d9f3ff"/><stop offset=".5" stop-color="#8fd6fb"/><stop offset=".78" stop-color="#e2f8ff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+          <linearGradient id="ls"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <clipPath id="lc"><path clip-rule="evenodd" d="M343 622 L595 622 L595 822 L397 822 L397 1029 L343 1029ZM397 676H541V768H397Z"/><path clip-rule="evenodd" d="M428 700H510A5 5 0 0 1 515 705V739A5 5 0 0 1 510 744H428A5 5 0 0 1 423 739V705A5 5 0 0 1 428 700ZM429.0 707.0H452.0V737.0H429.0ZM486.0 707.0H509.0V737.0H486.0ZM469 710.5H469A4 4 0 0 1 473 714.5V729.5A4 4 0 0 1 469 733.5H469A4 4 0 0 1 465 729.5V714.5A4 4 0 0 1 469 710.5Z"/><path clip-rule="evenodd" d="M441 868 L595 868 L595 1029 L541 1029 L541 1010 L495 1010 L495 1029 L441 1029ZM495 922H541V962H495Z"/><path clip-rule="evenodd" d="M826 868 L980 868 L980 1029 L926 1029 L926 1010 L880 1010 L880 1029 L826 1029ZM880 922H926V962H880Z"/><path clip-rule="evenodd" d="M639 622 L844 622 L844 822 L747 822 L794 869 L794 1029 L740 1029 L740 869 L693 822 L693 1029 L639 1029ZM693 676H790V768H693Z"/><path clip-rule="evenodd" d="M885 622 L939 622 L1090 963.428 L1090 622 L1144 622 L1144 1029 L1090 1029 L939 687.572 L939 822 L885 822Z"/><path clip-rule="evenodd" d="M1189 622 L1645 622 L1645 676 L1444 676 L1444 975 L1645 975 L1645 1029 L1189 1029 L1189 975 L1390 975 L1390 676 L1189 676Z"/><path clip-rule="evenodd" d="M1189 722H1343V929H1189ZM1243 776H1289V836H1243Z"/><path clip-rule="evenodd" d="M1491 722 L1645 722 L1645 929 L1591 929 L1591 897 L1545 897 L1545 929 L1491 929ZM1545 776H1591V836H1545Z"/><path clip-rule="evenodd" d="M343 1075H1645V1225H343ZM397 1129H585V1154H397ZM397 1184H585V1225H397ZM693 1075H889V1171H693ZM997 1129 L1157.5 1129 L1189 1150 L1157.5 1171 L997 1171ZM1243 1113H1257V1187H1243ZM1323 1113H1337V1187H1323ZM1391 1129H1591V1171H1391Z"/></clipPath>
+        </defs>
+        <g fill="url(#lg)" fill-rule="evenodd" stroke="#0b5fae" stroke-width="3"><path d="M343 622 L595 622 L595 822 L397 822 L397 1029 L343 1029ZM397 676H541V768H397Z"/><path d="M428 700H510A5 5 0 0 1 515 705V739A5 5 0 0 1 510 744H428A5 5 0 0 1 423 739V705A5 5 0 0 1 428 700ZM429.0 707.0H452.0V737.0H429.0ZM486.0 707.0H509.0V737.0H486.0ZM469 710.5H469A4 4 0 0 1 473 714.5V729.5A4 4 0 0 1 469 733.5H469A4 4 0 0 1 465 729.5V714.5A4 4 0 0 1 469 710.5Z"/><path d="M441 868 L595 868 L595 1029 L541 1029 L541 1010 L495 1010 L495 1029 L441 1029ZM495 922H541V962H495Z"/><path d="M826 868 L980 868 L980 1029 L926 1029 L926 1010 L880 1010 L880 1029 L826 1029ZM880 922H926V962H880Z"/><path d="M639 622 L844 622 L844 822 L747 822 L794 869 L794 1029 L740 1029 L740 869 L693 822 L693 1029 L639 1029ZM693 676H790V768H693Z"/><path d="M885 622 L939 622 L1090 963.428 L1090 622 L1144 622 L1144 1029 L1090 1029 L939 687.572 L939 822 L885 822Z"/><path d="M1189 622 L1645 622 L1645 676 L1444 676 L1444 975 L1645 975 L1645 1029 L1189 1029 L1189 975 L1390 975 L1390 676 L1189 676Z"/><path d="M1189 722H1343V929H1189ZM1243 776H1289V836H1243Z"/><path d="M1491 722 L1645 722 L1645 929 L1591 929 L1591 897 L1545 897 L1545 929 L1491 929ZM1545 776H1591V836H1545Z"/><path d="M343 1075H1645V1225H343ZM397 1129H585V1154H397ZM397 1184H585V1225H397ZM693 1075H889V1171H693ZM997 1129 L1157.5 1129 L1189 1150 L1157.5 1171 L997 1171ZM1243 1113H1257V1187H1243ZM1323 1113H1337V1187H1323ZM1391 1129H1591V1171H1391Z"/></g>
+        <g clip-path="url(#lc)"><path class="shine" d="M500 560H760L560 1290H300Z" fill="url(#ls)"/></g>
+      </svg></h1>
+      <p class="say">Open-source audio hardware, designed from the schematic up.</p>
+      <div class="pane">
+        <p>A pocket DAC that clips to your phone, a guitar interface that rides on it, a sustainer that keeps a guitar ringing, a box that corrects your room and an intercom that calls between floors. Every board, firmware and tool is published on GitHub.</p>
+        <div class="btns"><a class="btn" href="#projects">See the projects</a><a class="btn line" href="#threats">Scan the competition</a></div>
       </div>
     </div>
-    <div class="scroll-hint" aria-hidden="true">Scroll<i></i></div>
-  </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="mq mq-a"><div class="mq-track"><span>Open-source audio hardware</span><i></i><span>KiCad</span><i></i><span>XMOS XU316</span><i></i><span>CS43131</span><i></i><span>RP2040</span><i></i><span>4096-tap FIR</span><i></i></div></div>
-    <div class="mq mq-b"><div class="mq-track"><span>32-bit / 384 kHz</span><i></i><span>DSD</span><i></i><span>Room correction</span><i></i><span>Infinite sustain</span><i></i><span>Bit-exact</span><i></i></div></div>
-  </div>
-
-  <section class="nums-band">
-    <div class="wrap">
-      <div class="nums">
-        <div><b data-count="384">384</b><span>kHz top sample rate, microDAC</span></div>
-        <div><b data-count="4096">4096</b><span>FIR taps per channel, paraRoom</span></div>
-        <div><b data-count="80">80</b><span>LEDs in the microDAC spectrum display</span></div>
-        <div><b data-count="5">5</b><span>devices, all open source</span></div>
-      </div>
+    <div class="gadgets">
+      <div class="gadget"><svg viewBox="0 0 200 200" role="img" aria-label="Clock" data-clock>
+        <defs><radialGradient id="rim" cx=".5" cy="0" r="1.1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#9fb8c8"/><stop offset="1" stop-color="#3d5566"/></radialGradient><radialGradient id="face" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#bdeaff"/><stop offset="1" stop-color="#fff"/></radialGradient><linearGradient id="gls" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient></defs>
+        <circle cx="100" cy="100" r="96" fill="url(#rim)"/><circle cx="100" cy="100" r="86" fill="url(#face)" stroke="#2b4a5e"/><path d="M100 20V36" transform="rotate(0 100 100)" stroke="#123" stroke-width="4"/><path d="M100 22V30" transform="rotate(30 100 100)" stroke="#123" stroke-width="2"/><path d="M100 22V30" transform="rotate(60 100 100)" stroke="#123" stroke-width="2"/><path d="M100 20V36" transform="rotate(90 100 100)" stroke="#123" stroke-width="4"/><path d="M100 22V30" transform="rotate(120 100 100)" stroke="#123" stroke-width="2"/><path d="M100 22V30" transform="rotate(150 100 100)" stroke="#123" stroke-width="2"/><path d="M100 20V36" transform="rotate(180 100 100)" stroke="#123" stroke-width="4"/><path d="M100 22V30" transform="rotate(210 100 100)" stroke="#123" stroke-width="2"/><path d="M100 22V30" transform="rotate(240 100 100)" stroke="#123" stroke-width="2"/><path d="M100 20V36" transform="rotate(270 100 100)" stroke="#123" stroke-width="4"/><path d="M100 22V30" transform="rotate(300 100 100)" stroke="#123" stroke-width="2"/><path d="M100 22V30" transform="rotate(330 100 100)" stroke="#123" stroke-width="2"/>
+        <path data-h d="M100 108V56" stroke="#123" stroke-width="8" stroke-linecap="round"/><path data-h d="M100 110V34" stroke="#123" stroke-width="5" stroke-linecap="round"/><path data-h d="M100 116V28" stroke="#e0340c" stroke-width="2"/><circle cx="100" cy="100" r="6" fill="#e0340c"/><path d="M100 14A86 86 0 0 1 184 84Q100 112 16 84A86 86 0 0 1 100 14Z" fill="url(#gls)"/></svg></div>
+      <div class="gadget"><svg viewBox="0 0 200 200" role="img" aria-label="Paranoia meter, reacts to your mouse" data-gauge>
+        <defs><radialGradient id="dark" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#1c6fa8"/><stop offset="1" stop-color="#04121f"/></radialGradient></defs>
+        <circle cx="100" cy="100" r="96" fill="url(#rim)"/><circle cx="100" cy="100" r="86" fill="url(#dark)" stroke="#012"/><path d="M37.6 136.0A72 72 0 0 1 129.3 34.2" fill="none" stroke="#7be01c" stroke-width="7"/><path d="M129.3 34.2A72 72 0 0 1 168.5 77.8" fill="none" stroke="#ffc21a" stroke-width="7"/><path d="M168.5 77.8A72 72 0 0 1 162.4 136.0" fill="none" stroke="#ff3a1c" stroke-width="7"/><path d="M100 24V42" transform="rotate(-120 100 100)" stroke="#fff" stroke-width="3"/><path d="M100 24V36" transform="rotate(-96 100 100)" stroke="#fff" stroke-width="3"/><path d="M100 24V42" transform="rotate(-72 100 100)" stroke="#fff" stroke-width="3"/><path d="M100 24V36" transform="rotate(-48 100 100)" stroke="#fff" stroke-width="3"/><path d="M100 24V42" transform="rotate(-24 100 100)" stroke="#fff" stroke-width="3"/><path d="M100 24V36" transform="rotate(0 100 100)" stroke="#fff" stroke-width="3"/><path d="M100 24V42" transform="rotate(24 100 100)" stroke="#fff" stroke-width="3"/><path d="M100 24V36" transform="rotate(48 100 100)" stroke="#fff" stroke-width="3"/><path d="M100 24V42" transform="rotate(72 100 100)" stroke="#fff" stroke-width="3"/><path d="M100 24V36" transform="rotate(96 100 100)" stroke="#fff" stroke-width="3"/><path d="M100 24V42" transform="rotate(120 100 100)" stroke="#fff" stroke-width="3"/>
+        <text x="100" y="146" text-anchor="middle" fill="#cfeeff" font-size="17">Paranoia</text><text data-v x="100" y="170" text-anchor="middle" fill="#fff" font-size="20">12%</text>
+        <path data-needle d="M96 104L100 34L104 104Z" fill="#ff5a2a" transform="rotate(-91 100 100)"/><circle cx="100" cy="100" r="9" fill="url(#rim)"/><path d="M100 14A86 86 0 0 1 184 84Q100 112 16 84A86 86 0 0 1 100 14Z" fill="url(#gls)"/></svg></div>
+      <div class="sticker"><svg viewBox="0 0 132 132" aria-hidden="true"><defs><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb52e"/><stop offset=".5" stop-color="#f26a0a"/><stop offset="1" stop-color="#d94400"/></linearGradient></defs><path d="M121.0 66.0L129.2 76.0L118.3 83.0L123.0 95.1L110.5 98.3L111.3 111.3L98.3 110.5L95.1 123.0L83.0 118.3L76.0 129.2L66.0 121.0L56.0 129.2L49.0 118.3L36.9 123.0L33.7 110.5L20.7 111.3L21.5 98.3L9.0 95.1L13.7 83.0L2.8 76.0L11.0 66.0L2.8 56.0L13.7 49.0L9.0 36.9L21.5 33.7L20.7 20.7L33.7 21.5L36.9 9.0L49.0 13.7L56.0 2.8L66.0 11.0L76.0 2.8L83.0 13.7L95.1 9.0L98.3 21.5L111.3 20.7L110.5 33.7L123.0 36.9L118.3 49.0L129.2 56.0Z" fill="url(#st)" stroke="#fff" stroke-width="2.500"/><path d="M18 58C22 28 44 14 66 14S110 28 114 58C84 70 48 70 18 58Z" fill="#fff" opacity=".3"/></svg><span>100%<br>open source<small>now with files!</small></span></div>
     </div>
   </section>
 
-  <section id="projects">
-    <div class="wrap" data-carousel>
-      <h2 class="bar">Paranoia Audio Projects <small class="count">1 / 5</small></h2>
-
-      <div class="tabs" role="tablist" aria-label="Choose a project">
-        <button role="tab">paraDac One DevKit</button>
-        <button role="tab">paraSustain</button>
-        <button role="tab">paraRoom</button>
-        <button role="tab">paraPortaGuitar</button>
-        <button role="tab">paraIntercom</button>
+  <section class="win flow" id="projects" data-flow>
+    <h2 class="bar"><svg class="ico" aria-hidden="true" style="--c:#e0a010"><use href="assets/icons.svg#folder"/></svg><span class="t">Paranoia Audio Projects</span></h2>
+    <div class="client">
+      <div class="stage">
+        <a class="cover" href="projects/microdac.html"><img src="assets/img/microdac/board-iso.webp" alt="microDAC rev 3.2 board, 3D render"></a>
+        <a class="cover" href="projects/parasustain.html"><img src="assets/img/parasustain/board-top.webp" alt="paraSustain v1.1 board, top side, 3D render"></a>
+        <a class="cover" href="projects/pararoom.html"><img class="contain" src="assets/img/pararoom/case.webp" alt="paraRoom in its 3D-printed case"></a>
+        <a class="cover" href="projects/paraportaguitar.html"><img src="assets/img/paraportaguitar/case.webp" alt="paraPortaGuitar in its 3D-printed case with neon yellow knobs"></a>
+        <a class="cover" href="projects/paraintercom.html"><img src="assets/img/paraintercom/case.webp" alt="paraIntercom in its black data-slate case with a grey nameplate band and a round speaker grille"></a>
       </div>
-
-      <div class="track" aria-label="Projects, use the left and right arrow keys">
-
-        <article class="slide">
-          <div class="frame" data-cursor="View"><img src="assets/img/microdac/board-iso.webp" alt="microDAC rev 3.2 board, 3D render"></div>
-          <div>
+      <div class="flowbar"><button type="button" class="navorb" aria-label="Previous project"><svg aria-hidden="true"><use href="assets/icons.svg#left"/></svg></button><input type="range" min="0" max="4" step="1" value="0" aria-label="Choose a project"><button type="button" class="navorb" aria-label="Next project"><svg aria-hidden="true"><use href="assets/icons.svg#right"/></svg></button></div>
+      <div class="info" aria-live="polite">
+        <article>
             <h3>paraDac One Devkit</h3>
             <p class="one">A hi-fi USB-C DAC the size of a MagSafe wallet.</p>
             <p>Clips to the back of your phone, plays bit-exact up to 32-bit / 384 kHz and DSD with passthrough charging capabilities.</p>
@@ -92,12 +72,8 @@
               <a class="btn" href="projects/microdac.html">View project</a>
               <a class="btn line" href="https://github.com/Micr0wave3/microDAC_Zver_Edition">GitHub</a>
             </div>
-          </div>
         </article>
-
-        <article class="slide">
-          <div class="frame" data-cursor="View"><img src="assets/img/parasustain/board-top.webp" alt="paraSustain v1.1 board, top side, 3D render" loading="lazy"></div>
-          <div>
+        <article>
             <h3>paraSustain</h3>
             <p class="one">Notes that ring for as long as you want.</p>
             <p>A DIY sustainer for humbucker guitars. It listens to the bridge pickup, and a driver coil pushes the strings magnetically, in step with their own vibration.</p>
@@ -111,12 +87,8 @@
               <a class="btn" href="projects/parasustain.html">View project</a>
               <a class="btn line" href="https://github.com/Micr0wave3/paraSustain">GitHub</a>
             </div>
-          </div>
         </article>
-
-        <article class="slide">
-          <div class="frame" data-cursor="View"><img class="contain" src="assets/img/pararoom/case.webp" alt="paraRoom in its 3D-printed case" loading="lazy"></div>
-          <div>
+        <article>
             <h3>paraRoom</h3>
             <p class="one">Room correction that lives in the box.</p>
             <p>Sits between your audio interface and your studio monitors. Measure the room once; the correction runs on the box, with no PC in the audio path.</p>
@@ -130,12 +102,8 @@
               <a class="btn" href="projects/pararoom.html">View project</a>
               <a class="btn line" href="https://github.com/Micr0wave3/paraRoom">GitHub</a>
             </div>
-          </div>
         </article>
-
-        <article class="slide">
-          <div class="frame" data-cursor="View"><img src="assets/img/paraportaguitar/case.webp" alt="paraPortaGuitar in its 3D-printed case with neon yellow knobs" loading="lazy"></div>
-          <div>
+        <article>
             <h3>paraPortaGuitar</h3>
             <p class="one">Guitar → USB-C → GarageBand.</p>
             <p>A guitar interface the size of a MagSafe wallet that rides on the back of an iPhone or iPad. Plug in the guitar and headphones and play through GarageBand's amps, with no app and no driver.</p>
@@ -149,12 +117,8 @@
               <a class="btn" href="projects/paraportaguitar.html">View project</a>
               <a class="btn line" href="https://github.com/Micr0wave3/paraPortaGuitar">GitHub</a>
             </div>
-          </div>
         </article>
-
-        <article class="slide">
-          <div class="frame" data-cursor="View"><img src="assets/img/paraintercom/case.webp" alt="paraIntercom in its black data-slate case with a grey nameplate band and a round speaker grille" loading="lazy"></div>
-          <div>
+        <article>
             <h3>paraIntercom</h3>
             <p class="one">Hold the key, talk to any floor.</p>
             <p>A wall-hung push-to-talk intercom, one per floor or room. Pick a room with the knob, hold the key and speak. Units talk to each other over the home Wi-Fi, with no cloud and no app.</p>
@@ -168,66 +132,211 @@
               <a class="btn" href="projects/paraintercom.html">View project</a>
               <a class="btn line" href="https://github.com/Micr0wave3/paraIntercom">GitHub</a>
             </div>
-          </div>
         </article>
-
-      </div>
-
-      <div class="car-ctrl">
-        <button type="button" data-prev>← Prev</button>
-        <button type="button" data-next>Next →</button>
       </div>
     </div>
   </section>
 
-  <section id="about">
-    <div class="wrap">
-      <h2 class="bar">About me</h2>
-      <div class="cols">
-        <h3>The person behind it</h3>
-        <div>
+  <section class="win def" id="threats" data-defender>
+    <h2 class="bar"><svg class="ico" aria-hidden="true" style="--c:#d0401c"><use href="assets/icons.svg#shield"/></svg><span class="t">paraDefender 2007</span></h2>
+    <div class="client">
+      <div class="alert"><div class="bad"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#c01f08" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#ff9a6a" opacity=".6"/><path d="M20 13V26M20 32V33" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div><div class="ok"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#2f9a10" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#c8ff9a" opacity=".6"/><path d="M12 25L18 31L29 17" fill="none" stroke="#fff" stroke-width="4"/></svg></div><div><b>12 competitors found on your desk</b><span>Quarantine them before they release a Pro version.</span></div></div>
+      <div class="scan"><p>Scan complete.</p><div class="meter"><i style="--p:0%"></i></div></div>
+        <h3 class="group">Copied by the microDAC</h3>
+        <article class="threat">
+          <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#c01f08" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#ff9a6a" opacity=".6"/><path d="M20 13V26M20 32V33" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+          <div>
+            <h3>Fosi Audio MD3 MagDac <small>$150</small></h3>
+            <p class="sev high">Severe: got there first</p>
+            <p>Sixteen magnets. You could hang this thing on the fridge and it would hold up the fridge. It has two headphone jacks, one for you and one for the friend who has to hear about it, and it even charges the phone while it plays, which was supposed to be our clever bit.</p>
+            <p class="vs">Them: $150. Us: about 62 CHF in parts, a soldering iron and a personality to match.</p>
+          </div>
+          <button type="button" class="btn small">Quarantine</button>
+        </article>
+        <article class="threat">
+          <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#c01f08" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#ff9a6a" opacity=".6"/><path d="M20 13V26M20 32V33" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+          <div>
+            <h3>Khadas Tea Pro <small>$199</small></h3>
+            <p class="sev high">High: battery inside your headphone jack</p>
+            <p>Plays 768 kHz, for the bat in your life. It has its own battery, so the socket you bought because wireless earbuds kept dying can now also die. Eight hours wired, and then you own a very flat $199 magnet.</p>
+            <p class="vs">Them: a 2100 mAh battery. Us: bus-powered, so we go down with the phone like a proper captain. We stop at 384 kHz, for smaller bats.</p>
+          </div>
+          <button type="button" class="btn small">Quarantine</button>
+        </article>
+        <article class="threat" data-stubborn>
+          <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#c01f08" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#ff9a6a" opacity=".6"/><path d="M20 13V26M20 32V33" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+          <div>
+            <h3>Apple USB-C headphone adapter <small>$9</small></h3>
+            <p class="sev high">Critical: costs nine dollars</p>
+            <p>Nine dollars. Sounds clean, weighs nothing, looks like something the vet removed from a cat. Every hi-fi dongle company on earth wakes up at 3 a.m. thinking about this cable.</p>
+            <p class="vs">Them: no lights. Us: 80 LEDs. Checkmate, probably.</p>
+          </div>
+          <button type="button" class="btn small">Quarantine</button>
+        </article>
+        <h3 class="group">Copied by the paraSustain</h3>
+        <article class="threat">
+          <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#c01f08" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#ff9a6a" opacity=".6"/><path d="M20 13V26M20 32V33" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+          <div>
+            <h3>Sustainiac Stealth Pro <small>from $229</small></h3>
+            <p class="sev high">Severe: actually good, which is annoying</p>
+            <p>Two hundred and twenty-nine dollars, and then you get to take your guitar apart. The deluxe battery case is $16 extra and needs routing, so yes, you will be carving a hole in an instrument you love to make a nice home for a nine-volt battery. Shopping list: kit, solder, chisel, forgiveness.</p>
+            <p class="vs">Them: $229 plus shipping. Us: about $10 in parts, plus 200 turns of wire you will lose count of at 140.</p>
+          </div>
+          <button type="button" class="btn small">Quarantine</button>
+        </article>
+        <article class="threat">
+          <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#d88a00" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#ffe08a" opacity=".6"/><path d="M20 13V26M20 32V33" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+          <div>
+            <h3>EBow Plus <small>$100</small></h3>
+            <p class="sev mid">Moderate: one string at a time</p>
+            <p>A hundred dollars to hover over a single string like you are defusing it. Your picking hand is now a clamp. Somebody in the room will say “like on Heroes”, and that was feedback, and now you are both having a bad evening.</p>
+            <p class="vs">Them: one string, one hand gone. Us: a driver under all six, and you keep both hands.</p>
+          </div>
+          <button type="button" class="btn small">Quarantine</button>
+        </article>
+        <article class="threat">
+          <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#2f9a10" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#c8ff9a" opacity=".6"/><path d="M12 25L18 31L29 17" fill="none" stroke="#fff" stroke-width="4"/></svg>
+          <div>
+            <h3>Fernandes Sustainer <small>out of production</small></h3>
+            <p class="sev low">No threat: rest in peace</p>
+            <p>We had jokes. Then the company went under. Pour one out for the pickup that held a note longer than anyone thought possible.</p>
+            <p class="vs">Them: legends. Us: hats off.</p>
+          </div>
+          <button type="button" class="btn small">Quarantine</button>
+        </article>
+        <h3 class="group">Copied by the paraRoom</h3>
+        <article class="threat">
+          <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#c01f08" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#ff9a6a" opacity=".6"/><path d="M20 13V26M20 32V33" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+          <div>
+            <h3>IK Multimedia ARC Studio <small>$300 at launch</small></h3>
+            <p class="sev high">Severe: suspiciously familiar</p>
+            <p>A box that sits between the interface and the monitors and holds your room correction. Hang on. That is our box. That is exactly our box, except theirs is finished, comes with a microphone and gets good reviews. Unforgivable behaviour.</p>
+            <p class="vs">Them: $300. Us: about $80 in parts, a second pair of monitors on a button, and no microphone, because we believe in you.</p>
+          </div>
+          <button type="button" class="btn small">Quarantine</button>
+        </article>
+        <article class="threat">
+          <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#d88a00" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#ffe08a" opacity=".6"/><path d="M20 13V26M20 32V33" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+          <div>
+            <h3>Sonarworks SoundID Reference <small>$299 with mic</small></h3>
+            <p class="sev mid">Moderate: lives in your menu bar</p>
+            <p>You paid for monitors, an interface and a treated room, and now $299 for an app that sits between you and your music with its arms folded. Forget to switch it off before you export and congratulations, you have mastered a record for your own ceiling.</p>
+            <p class="vs">Them: software on the computer. Us: a box you can unplug the computer from.</p>
+          </div>
+          <button type="button" class="btn small">Quarantine</button>
+        </article>
+        <h3 class="group">Copied by the paraPortaGuitar</h3>
+        <article class="threat">
+          <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#c01f08" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#ff9a6a" opacity=".6"/><path d="M20 13V26M20 32V33" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+          <div>
+            <h3>IK Multimedia iRig HD X <small>about $130</small></h3>
+            <p class="sev high">High: gift shop attached</p>
+            <p>IK again. You can’t throw a plectrum without hitting one. It is a guitar interface with an app that has its own shop, so you plug in to play one riff and leave having considered the price of a virtual Fender. The amp is imaginary. The receipt is not.</p>
+            <p class="vs">Them: about $130 and a trip through AmpliTube. Us: about $35 in parts plus the board, straight into GarageBand, which is free and does not follow you home.</p>
+          </div>
+          <button type="button" class="btn small">Quarantine</button>
+        </article>
+        <article class="threat">
+          <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#d88a00" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#ffe08a" opacity=".6"/><path d="M20 13V26M20 32V33" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+          <div>
+            <h3>Apogee Jam X <small>$249, or $99</small></h3>
+            <p class="sev mid">Moderate: identity crisis</p>
+            <p>List price $249. This month, $99. So either it is the deal of the year, or for a long time $150 of it was the word “Apogee”. It has a lovely analogue compressor, which is also what happened to the price.</p>
+            <p class="vs">Them: a small box on a cable, swinging. Us: stuck to the back of the phone, away from the cameras.</p>
+          </div>
+          <button type="button" class="btn small">Quarantine</button>
+        </article>
+        <h3 class="group">Copied by the paraIntercom</h3>
+        <article class="threat">
+          <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#c01f08" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#ff9a6a" opacity=".6"/><path d="M20 13V26M20 32V33" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+          <div>
+            <h3>Amazon Echo Drop In <small>from your privacy</small></h3>
+            <p class="sev high">Severe: always up for a chat</p>
+            <p>They named an intercom “Drop In”, like a mother-in-law or a SWAT team. In 2025 Amazon retired the setting that let some Echos handle your voice without sending the recording to the cloud. So “Alexa, drop in on the kitchen” now visits a data centre on its way to the kitchen. The kitchen is right there. You can smell it.</p>
+            <p class="vs">Them: a trip to the cloud. Us: your own Wi-Fi, and a microphone with no power until you hold the key.</p>
+          </div>
+          <button type="button" class="btn small">Quarantine</button>
+        </article>
+        <article class="threat">
+          <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#d88a00" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#ffe08a" opacity=".6"/><path d="M20 13V26M20 32V33" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+          <div>
+            <h3>Google Home <small>feature discontinued</small></h3>
+            <p class="sev mid">Moderate: natural causes</p>
+            <p>Google took “Call Home” out of the Google Home app in late 2025. Think about that sentence. What is left is Broadcast, which plays your message in the other room and doesn’t let anyone answer. After years of research, Google has invented shouting down the stairs.</p>
+            <p class="vs">Them: removed in an update. Us: open source, so we can only be abandoned by you personally.</p>
+          </div>
+          <button type="button" class="btn small">Quarantine</button>
+        </article>
+        <h3 class="group">Also found</h3>
+        <article class="threat" data-self>
+          <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C26 6 32 7 37 7C37 25 32 37 20 44C8 37 3 25 3 7C8 7 14 6 20 2Z" fill="#2f9a10" stroke="#fff" stroke-width="2"/><path d="M20 4C26 8 31 9 35 9C35 15 34 19 33 22C25 25 14 25 7 22C6 19 5 15 5 9C9 9 14 8 20 4Z" fill="#c8ff9a" opacity=".6"/><path d="M12 25L18 31L29 17" fill="none" stroke="#fff" stroke-width="4"/></svg>
+          <div>
+            <h3>paranoia audio <small>priceless</small></h3>
+            <p class="sev low">Embarrassing: detected in this website</p>
+            <p>Five products. Units assembled so far: zero. Roasts the whole market from inside a set of 3D renders. Has strong opinions about other people’s battery boxes. The scanner recommends finishing the microDAC before opening its mouth again.</p>
+            <p class="vs">Them: shipping. Us: soldering soon, which is different.</p>
+          </div>
+          <button type="button" class="btn small">Remove</button>
+        </article>
+      <p class="fine">These are jokes, not measurements. Prices are what the makers or shops were asking in December 2026, or at launch where it says so. All names belong to their owners, who have nothing to do with this page and who have, unlike us, shipped something.</p>
+    </div>
+  </section>
+
+  <section class="win player" data-player>
+    <h2 class="bar"><svg class="ico" aria-hidden="true" style="--c:#e8720c"><use href="assets/icons.svg#music"/></svg><span class="t">paraPlayer</span></h2>
+    <div class="client">
+      <canvas class="vis" title="Click to change the visualisation"></canvas>
+      <ul class="tracks"></ul>
+      <div class="deck"><button type="button" class="navorb" aria-label="Previous track"><svg aria-hidden="true"><use href="assets/icons.svg#prev"/></svg></button><button type="button" class="navorb play" aria-label="Play"></button><button type="button" class="navorb" aria-label="Next track"><svg aria-hidden="true"><use href="assets/icons.svg#next"/></svg></button><label>Volume <input type="range" min="0" max="1" step="0.01" value="0.7"></label></div>
+    </div>
+  </section>
+
+  <section class="win" id="about">
+    <h2 class="bar"><svg class="ico" aria-hidden="true" style="--c:#7a55d8"><use href="assets/icons.svg#user"/></svg><span class="t">About me</span></h2>
+    <div class="client">
           <p class="big">I'm Aliaksandr Parakhnevich, a mechanical engineer specialising in acoustics, currently doing an MSc in Engineering Acoustics at DTU in Copenhagen. paranoia audio is where I design and publish my own audio hardware.</p>
           <p>This is a showcase, not a shop: nothing here is for sale. Each project lives on GitHub with its KiCad files, firmware, tools and an honest status.</p>
           <div class="btns" style="margin-top:24px">
             <a class="btn" href="about.html">About me + CV</a>
             <a class="btn line" href="about.html#other">Other projects</a>
           </div>
-        </div>
-      </div>
     </div>
   </section>
 
-  <section id="contact">
-    <div class="wrap">
-      <h2 class="bar">Contact</h2>
-      <div class="cols">
-        <h3>Get in touch</h3>
-        <div>
+  <section class="win" id="contact">
+    <h2 class="bar"><svg class="ico" aria-hidden="true" style="--c:#1487d8"><use href="assets/icons.svg#mail"/></svg><span class="t">Contact</span></h2>
+    <div class="client">
           <p class="big">Open an issue on any project's GitHub, email <a href="mailto:aliaksandr.parakhnevich@gmail.com">aliaksandr.parakhnevich@gmail.com</a>, or find me on <a href="https://www.linkedin.com/in/a-prkhnvc/">LinkedIn</a>.</p>
-        </div>
-      </div>
     </div>
   </section>
 
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <span>2026 paranoia audio</span>
-    <nav aria-label="Projects">
-      <a href="projects/microdac.html">microDAC</a>
-      <a href="projects/parasustain.html">paraSustain</a>
-      <a href="projects/pararoom.html">paraRoom</a>
-      <a href="projects/paraportaguitar.html">paraPortaGuitar</a>
-      <a href="projects/paraintercom.html">paraIntercom</a>
-      <a href="about.html">About me</a>
-      <a href="https://github.com/Micr0wave3">GitHub</a>
-    </nav>
-  </div>
+  <nav aria-label="Projects">
+    <a href="projects/microdac.html">microDAC</a>
+    <a href="projects/parasustain.html">paraSustain</a>
+    <a href="projects/pararoom.html">paraRoom</a>
+    <a href="projects/paraportaguitar.html">paraPortaGuitar</a>
+    <a href="projects/paraintercom.html">paraIntercom</a>
+    <a href="about.html">About me</a>
+    <a href="https://github.com/Micr0wave3">GitHub</a>
+  </nav>
+  <p style="max-width:none" data-odo hidden>You have been here <span class="odo" role="img"></span> times. We're counting, but only in this browser.</p>
+  <p style="max-width:none">© 2026 Aliaksandr Parakhnevich · paranoia audio · Best viewed at 1024 × 768 with the lights off</p>
 </footer>
 
-<script src="js/site.js"></script>
-<script src="js/fx.js"></script>
-<script src="js/chroma.js"></script>
+<nav class="taskbar" aria-label="Main">
+  <a class="orb" href="index.html" aria-label="Home"><svg viewBox="336 615 266 421" aria-hidden="true"><g fill="#fff" fill-rule="evenodd"><path d="M343 622L595 622L595 822L397 822L397 1029L343 1029ZM397 676H541V768H397Z"/><path d="M441 868L595 868L595 1029L541 1029L541 1010L495 1010L495 1029L441 1029ZM495 922H541V962H495Z"/><path d="M423 700H515V744H423Z"/></g></svg></a>
+  <div class="tasks">
+    <a href="#projects"><svg class="ico" aria-hidden="true" style="--c:#e0a010"><use href="assets/icons.svg#folder"/></svg><span>Projects</span></a>
+    <a href="#threats"><svg class="ico" aria-hidden="true" style="--c:#d0401c"><use href="assets/icons.svg#shield"/></svg><span>paraDefender</span></a>
+    <a href="about.html"><svg class="ico" aria-hidden="true" style="--c:#7a55d8"><use href="assets/icons.svg#user"/></svg><span>About me</span></a>
+    <a href="#contact"><svg class="ico" aria-hidden="true" style="--c:#1487d8"><use href="assets/icons.svg#mail"/></svg><span>Contact</span></a>
+  </div>
+</nav>
+
+<script src="js/scene.js"></script>
+<script src="js/aero.js"></script>
 </body>
 </html>
