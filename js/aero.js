@@ -163,7 +163,7 @@
     close.addEventListener("click", () => {
       w.classList.add("closing"); sfx([76, 69], .07, .07);
       setTimeout(() => {
-        w.hidden = true; w.classList.remove("closing");
+        w.hidden = true; w.classList.remove("closing"); dispatchEvent(new Event("pa:closed"));
         toast(`You closed “${name}”. Bold.`, "Undo", () => { w.hidden = false; w.scrollIntoView({ block: "nearest" }); });
       }, RM ? 0 : 230);
     });
@@ -319,7 +319,7 @@
   if (gauge) {
     const needle = $("[data-needle]", gauge), out = $("text[data-v]", gauge); let v = 12, px = 0, py = 0;
     addEventListener("pointermove", (e) => { v = Math.min(100, v + Math.hypot(e.clientX - px, e.clientY - py) * .018); px = e.clientX; py = e.clientY; }, { passive: true });
-    const set = () => { v += ((A.playing ? 34 : 12) - v) * .06; needle.setAttribute("transform", `rotate(${-120 + v * 2.4} 100 100)`); out.textContent = Math.round(v) + "%"; };
+    const set = () => { v += ((PA.paranoid ? 100 : A.playing ? 34 : 12) - v) * .06; needle.setAttribute("transform", `rotate(${-120 + v * 2.4} 100 100)`); out.textContent = Math.round(v) + "%"; };
     set(); setInterval(set, 90);
   }
 
@@ -392,6 +392,8 @@
     let i = 0; const nextLine = () => { if (!alive || i >= SAY.length) return; add(...SAY[i++]); setTimeout(nextLine, 900 + (SAY[i]?.[1].length || 0) * 32); }; nextLine();
     let r = 0; $("form", w).addEventListener("submit", (e) => { e.preventDefault(); const f = $("input", w), v = f.value.trim(); if (!v) return; add("y", v); f.value = ""; setTimeout(() => alive && add("d", BACK[r++ % BACK.length]), 1100); });
   }
+
+  PA.ui = { el, toast, sfx, icon, X, store };
 
   /* =========================================================
      VISIT COUNTER: this browser only

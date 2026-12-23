@@ -208,10 +208,19 @@ void main(){
     readCam(); paint(performance.now()); life(0, performance.now());
   }
 
+  let mx = 0, my = 0;
+  addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
+
   function life(dt, t) {
+    const stare = window.PA?.paranoid;     // see secrets.js
     cx.setTransform(D, 0, 0, D, 0, 0); cx.clearRect(0, 0, W, H);
     for (const f of fish) {
-      f.x += f.dir * f.v * dt;
+      if (stare) {                          // gather round the pointer and look at it
+        const dx = mx - f.x, keep = 90 + f.p * 34;
+        if (Math.abs(dx) > 8) f.dir = Math.sign(dx);
+        if (Math.abs(dx) > keep) f.x += f.dir * f.v * 2.6 * dt;
+        f.wy += Math.max(-.1, Math.min(.1, Math.min(SURFACE - .1, 1 - my / H - cam + Math.sin(f.p * 5) * .25) - f.wy)) * dt * 2.5;
+      } else f.x += f.dir * f.v * dt;
       if (f.x < -220 || f.x > W + 220) newFish(f);
       const y = (1 - (f.wy + cam)) * H + Math.sin(t / 900 + f.p) * 8;
       if (y < -80 || y > H + 80) continue;

@@ -31,6 +31,20 @@ The showcase website for paranoia audio's open-source audio hardware. It's a pla
 - **Slow machines:** the scenery runs at 30 fps and drops to a lighter mode when frames take too long. It holds still with `prefers-reduced-motion`.
 - **paraDefender:** the jokes about other products are in the HTML as `<article class="threat">`. The same text is on `index.html` and on the matching project page, so change both. Prices and product facts were checked in December 2026 and will go stale.
 
+### Secrets (spoilers)
+
+`js/secrets.js` hides five. The visitor's score is kept in their browser, and finding them all changes the sticker on the home page.
+
+| Secret | How |
+|---|---|
+| Paranoia mode | Type `paranoia`, or tap the big logo five times. Do it again, or press Esc, to stop |
+| Dongle storm | Konami code, type `dongle`, or tap the orange sticker five times |
+| Donglesweeper | Type `minesweeper` |
+| Jack, your assistant | Type `help` |
+| The blue screen | Close every window on a page |
+
+The words also work in the start menu search, which is the way in on phones.
+
 Placeholder text is marked with `<!-- PLACEHOLDER -->` comments in the HTML.
 
 ## Run it locally
